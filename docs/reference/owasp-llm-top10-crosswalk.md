@@ -3,9 +3,9 @@ description: "This document maps the FSI Agent Governance Framework controls to 
 ---
 # OWASP Top 10 for LLM Applications Crosswalk
 
-This document maps the FSI Agent Governance Framework controls to the **[OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/llm-top-10/)**, the community-maintained list of the most critical security risks for applications built on large language models. Where the [NIST AI RMF Crosswalk](nist-ai-rmf-crosswalk.md) and the [ISO/IEC 42001 Crosswalk](iso-42001-mapping.md) address governance and management-system structure, the OWASP Top 10 is an **attacker-centric** view that helps M365 administrators and security teams reason about how Copilot Studio and Agent Builder agents can be abused — and which FSI-AgentGov controls reduce that exposure.
+This document maps the FSI Agent Governance Framework controls to the **[OWASP Top 10 for LLM Applications (2025)](https://genai.owasp.org/llm-top-10/)**, the community-maintained list of the most critical security risks for applications built on large language models. OWASP published a 2026 edition on August 4, 2026, which reorders and renames several entries; this page still maps to the 2025 edition. Where the [NIST AI RMF Crosswalk](nist-ai-rmf-crosswalk.md) and the [ISO/IEC 42001 Crosswalk](iso-42001-mapping.md) address governance and management-system structure, the OWASP Top 10 is an **attacker-centric** view that helps M365 administrators and security teams reason about how Copilot Studio and Agent Builder agents can be abused — and which FSI-AgentGov controls reduce that exposure.
 
-> **Scope note.** This crosswalk is an implementation aid, not a security certification or penetration-test substitute. A mapping to one or more controls indicates that those controls **help reduce** exposure to the associated risk in a Microsoft 365 / Power Platform agent estate; it does not imply that the risk is fully mitigated. The OWASP LLM risks were written for general-purpose LLM applications, so some risks (for example, model-training poisoning of a self-hosted base model) apply only partially to managed Microsoft 365 Copilot and Copilot Studio agents, where Microsoft operates the underlying models. Organizations should pair this mapping with their own threat modeling, adversarial testing (Control 2.20), and a formal security review before relying on it for assurance evidence.
+> **Scope note.** This crosswalk is an implementation aid, not a security certification or penetration-test substitute. A mapping to one or more controls indicates that those controls **help reduce** exposure to the associated risk in a Microsoft 365 / Power Platform agent estate; it does not imply that the risk is fully mitigated. The OWASP LLM risks were written for general-purpose LLM applications, so some risks (for example, model-training poisoning of a self-hosted base model) apply only partially to managed Microsoft 365 Copilot and Copilot Studio agents, where Microsoft or the model provider operates the underlying models, unless the organization connects its own model (for example, an Azure AI Foundry model used in a Copilot Studio prompt). Organizations should pair this mapping with their own threat modeling, adversarial testing (Control 2.20), and a formal security review before relying on it for assurance evidence.
 
 ---
 
@@ -55,7 +55,7 @@ The agent reveals sensitive data — PII, financial records, secrets, or restric
 | [1.6 — Microsoft Purview: DSPM for AI](../controls/pillar-1-security/1.6-microsoft-purview-dspm-for-ai.md) | Discovers and monitors sensitive-data exposure across AI interactions | Direct |
 | [1.13 — Sensitive Information Types (SITs) and Pattern Recognition](../controls/pillar-1-security/1.13-sensitive-information-types-sits-and-pattern-recognition.md) | Identifies sensitive data so it can be protected and policy-controlled | Direct |
 | [1.14 — Data Minimization and Agent Scope Control](../controls/pillar-1-security/1.14-data-minimization-and-agent-scope-control.md) | Limits the data an agent can access to what it genuinely needs | Direct |
-| [1.16 — Information Rights Management (IRM) for Documents](../controls/pillar-1-security/1.16-information-rights-management-irm-for-documents.md) | Enforces usage rights on documents the agent may reference | Direct |
+| [1.16 — Information Rights Management (IRM) for Documents](../controls/pillar-1-security/1.16-information-rights-management-irm-for-documents.md) | Sensitivity labels that apply encryption without the EXTRACT (copy) usage right stop Copilot and agents from summarizing those documents for users who lack that right; SharePoint IRM library settings apply usage rights only when files are downloaded, and encryption applied separately from a label may not stop Copilot from returning content | Partial |
 | [1.22 — Information Barriers for AI Agents](../controls/pillar-1-security/1.22-information-barriers.md) | Information Barriers restrict two-way communication and collaboration between groups and users in Teams, SharePoint, and OneDrive; they do not restrict email messages including Exchange Online. Agent Builder applies IB policies in its people picker, so users in conflicting segments can't share a new agent with each other; agents already shared stay accessible. | Partial |
 | [4.1 — SharePoint IAG / Restricted Content Discovery](../controls/pillar-4-sharepoint/4.1-sharepoint-information-access-governance-iag-restricted-content-discovery.md) | Surfaces over-shared content before it reaches an agent's grounding scope | Direct |
 | [4.7 — Microsoft 365 Copilot Data Governance](../controls/pillar-4-sharepoint/4.7-microsoft-365-copilot-data-governance.md) | Governs what Copilot can ground on across the M365 estate | Direct |
@@ -79,7 +79,7 @@ Vulnerabilities introduced through third-party components — connectors, plugin
 
 ## LLM04: Data and Model Poisoning
 
-Manipulation of training data, fine-tuning data, or grounding/knowledge sources to introduce backdoors, bias, or false information. For managed Microsoft 365 agents, base-model training is operated by Microsoft, so the practical exposure is concentrated in **grounding-source poisoning** rather than model-weight poisoning.
+Manipulation of training data, fine-tuning data, or grounding/knowledge sources to introduce backdoors, bias, or false information. For managed Microsoft 365 agents, base-model training is operated by Microsoft or the model provider, so the practical exposure is concentrated in **grounding-source poisoning** rather than model-weight poisoning. Where an agent uses a model the organization connects itself (for example, an Azure AI Foundry model in a Copilot Studio prompt), the integrity of that model's training and fine-tuning data is in the organization's scope.
 
 | FSI Control | How It Helps | Coverage |
 |-------------|--------------|----------|
@@ -88,7 +88,7 @@ Manipulation of training data, fine-tuning data, or grounding/knowledge sources 
 | [4.6 — Grounding Scope Governance](../controls/pillar-4-sharepoint/4.6-grounding-scope-governance.md) | Constrains grounding to approved, governed source sets | Direct |
 | [1.26 — Agent File Upload and File Analysis Restrictions](../controls/pillar-1-security/1.26-agent-file-upload-and-file-analysis-restrictions.md) | Limits poisoned content entering via file uploads | Partial |
 | [2.5 — Testing, Validation, and Quality Assurance](../controls/pillar-2-management/2.5-testing-validation-and-quality-assurance.md) | Detects degraded or anomalous behavior from tainted sources | Partial |
-| **Base-model training poisoning** | Operated by Microsoft for managed Copilot/Copilot Studio models; out of customer scope | Indirect |
+| **Base-model training poisoning** | Operated by Microsoft or the model provider for managed Copilot/Copilot Studio models; in the organization's scope for models it connects itself, such as Azure AI Foundry models in Copilot Studio prompts | Indirect |
 
 ---
 
@@ -98,8 +98,8 @@ The agent's output is consumed downstream (rendered in a browser, executed, or p
 
 | FSI Control | How It Helps | Coverage |
 |-------------|--------------|----------|
-| [1.27 — AI Agent Content Moderation Enforcement](../controls/pillar-1-security/1.27-ai-agent-content-moderation-enforcement.md) | Moderates generated output before it is surfaced or acted upon | Direct |
-| [1.25 — MIME Type Restrictions for File Uploads](../controls/pillar-1-security/1.25-mime-type-restrictions.md) | Restricts file types in agent input/output handling paths | Partial |
+| [1.27 — AI Agent Content Moderation Enforcement](../controls/pillar-1-security/1.27-ai-agent-content-moderation-enforcement.md) | Filters harmful generated content before it is surfaced; it doesn't encode or validate output for downstream systems (for example, against script or command injection), which the consuming integration must handle | Partial |
+| [1.25 — MIME Type Restrictions for File Uploads](../controls/pillar-1-security/1.25-mime-type-restrictions.md) | Restricts the file types that can be uploaded; it doesn't validate agent output | Indirect |
 | [1.18 — Application-Level Authorization and RBAC](../controls/pillar-1-security/1.18-application-level-authorization-and-role-based-access-control-rbac.md) | Limits what downstream actions an agent's output can trigger | Partial |
 | [2.5 — Testing, Validation, and Quality Assurance](../controls/pillar-2-management/2.5-testing-validation-and-quality-assurance.md) | Validates output behavior across downstream integration points | Partial |
 
@@ -145,7 +145,7 @@ Weaknesses in how grounding/RAG content is indexed, embedded, and retrieved — 
 | [4.6 — Grounding Scope Governance](../controls/pillar-4-sharepoint/4.6-grounding-scope-governance.md) | Constrains which sources an agent can retrieve from | Direct |
 | [2.16 — RAG Source Integrity Validation](../controls/pillar-2-management/2.16-rag-source-integrity-validation.md) | Validates the integrity of retrieved grounding content | Direct |
 | [4.9 — Embedded File Content Governance](../controls/pillar-4-sharepoint/4.9-embedded-file-content-governance.md) | Governs embedded file content within grounding sources | Direct |
-| [1.16 — Information Rights Management (IRM) for Documents](../controls/pillar-1-security/1.16-information-rights-management-irm-for-documents.md) | Enforces document rights even when content is indexed for retrieval | Partial |
+| [1.16 — Information Rights Management (IRM) for Documents](../controls/pillar-1-security/1.16-information-rights-management-irm-for-documents.md) | SharePoint IRM library usage rights apply when files are downloaded, not to files at rest; sensitivity labels that apply encryption without the EXTRACT usage right stop Copilot and agents from summarizing those files | Partial |
 
 ---
 
@@ -187,7 +187,7 @@ Uncontrolled resource use — including denial-of-service, denial-of-wallet, and
 | **LLM01** Prompt Injection | 6 | Strong |
 | **LLM02** Sensitive Information Disclosure | 9 | Very strong |
 | **LLM03** Supply Chain | 5 | Strong |
-| **LLM04** Data and Model Poisoning | 5 + base-model note | Strong (grounding); base-model training out of customer scope |
+| **LLM04** Data and Model Poisoning | 5 + base-model note | Strong (grounding); base-model training out of customer scope for managed models |
 | **LLM05** Improper Output Handling | 4 | Moderate |
 | **LLM06** Excessive Agency | 7 | Very strong |
 | **LLM07** System Prompt Leakage | 4 | Indirect — no dedicated control |
@@ -199,7 +199,7 @@ Uncontrolled resource use — including denial-of-service, denial-of-wallet, and
 >
 > Two risks show genuinely thinner coverage. **LLM07 (System Prompt Leakage)** has *no control dedicated to protecting the system prompt itself*; it is addressed only indirectly through adversarial testing, logging, and data minimization (keeping secrets out of prompts). Organizations that embed sensitive logic or configuration in agent instructions should treat this as a residual risk and validate it through Control 2.20 red-team exercises. **LLM05 (Improper Output Handling)** is also lighter, because downstream consumption of agent output frequently occurs in customer-built integrations outside the FSI-AgentGov control surface.
 >
-> For **LLM04**, the framework's controls address *grounding-source* poisoning — the practically reachable surface for managed agents — but base-model training poisoning is operated by Microsoft and is therefore outside customer scope rather than an uncovered gap.
+> For **LLM04**, the framework's controls address *grounding-source* poisoning — the practically reachable surface for managed agents — but base-model training for managed models is operated by Microsoft or the model provider and is outside customer scope rather than an uncovered gap; for models the organization connects itself, training and fine-tuning data integrity is in scope.
 
 ---
 

@@ -35,7 +35,7 @@
     Microsoft 365 Audit (Standard, Premium, and the 10-Year Audit Log Retention add-on) is **record-CAPTURE operational telemetry**. It is **not**, by itself, a SEC Rule 17a-4(f)–compliant electronic recordkeeping system for the books-and-records record set. Broker-dealers, FCMs, swap dealers, and CPOs subject to SEC 17a-4 / FINRA 4511 / CFTC 1.31 must satisfy **preservation** through one of:
 
     - **WORM-format storage** of the books-and-records record set — for example, **Azure immutable blob storage** with a time-based retention policy in a locked state. Cohasset Associates has issued an attestation that this configuration meets the non-rewriteable, non-erasable storage requirements of SEC 17a-4(f), CFTC 1.31, and FINRA 4511. See [Microsoft Learn: Immutable storage for Azure blob data](https://learn.microsoft.com/en-us/azure/storage/blobs/immutable-storage-overview).
-    - The **audit-trail alternative** introduced by the SEC's October 2022 amendments to Rule 17a-4(f) (compliance date **3 May 2023**), which requires the system to preserve original records and a complete time-stamped audit trail of all modifications and deletions, **plus** a Designated Executive Officer (DEO) representation **or** a Designated Third Party (DTP) undertaking, **plus** an independent records-management assessment.
+    - The **audit-trail alternative** introduced by the SEC's October 2022 amendments to Rule 17a-4(f) (compliance date **3 May 2023**), which requires the system to preserve each record with a complete time-stamped audit trail of all modifications and deletions that permits re-creation of the original record. Whichever option a broker-dealer uses, Rule 17a-4(f)(3)(v) calls for undertakings signed by a Designated Executive Officer (DEO) or a Designated Third Party (DTP) to be on file with its designated examining authority; Rule 17a-4(f) doesn't call for an independent records-management assessment.
 
     A defensible 17a-4(f) program for AI agent communications typically combines **three** layers:
 
@@ -247,7 +247,7 @@ The audit record carries metadata only. To retrieve the prompt and response body
 | `AIAppInteraction` for non-Microsoft AI apps (network/browser DLP `AIApp` workload) | ⛔ | ⛔ unless PAYG enabled | ⛔ unless PAYG enabled | ✅ — explicit enablement; 180-day retention; consumption billed against an Azure subscription |
 | Per-user license required at event ingestion time | n/a (universal) | ✅ Yes — without it, retention silently caps at 180 days | ✅ Yes — without the add-on, retention silently caps at 1 year | n/a (PAYG fixed retention) |
 
-**Native Audit retention durations include 3, 5, 7, and 10 years with the 10-Year add-on; there is no 6-year option.** Use the record-class schedule as the governing rule — 3 years for communications, 6 years for financial/accounting or governance records, 5 years for CFTC records, and longer only where a specific rule or the firm's records schedule requires it. Select an available capture duration deliberately; the add-on name does not require a 10-year policy. See [supported durations and licensing](https://learn.microsoft.com/en-us/purview/audit-log-retention-policies).
+**Native Audit retention durations include 3, 5, 7, and 10 years with the 10-Year add-on; there is no 6-year option.** Use the record-class schedule as the governing rule — 3 years for communications, 6 years for financial/accounting or governance records, 5 years for most CFTC records (for most records of a swap: its life plus 5 years), and longer only where a specific rule or the firm's records schedule requires it. Select an available capture duration deliberately; the add-on name does not require a 10-year policy. See [supported durations and licensing](https://learn.microsoft.com/en-us/purview/audit-log-retention-policies).
 
 ---
 
@@ -261,7 +261,7 @@ The audit record carries metadata only. To retrieve the prompt and response body
 
 1. In the Purview portal Audit solution, open **Policies > Create audit retention policy**.
 2. Enter a descriptive **Policy name** that encodes the zone and intent (e.g., `FSI-Zone3-Copilot-10y`, `FSI-Zone2-Copilot-1y`).
-3. Set **Duration** to a documented option: **7 Days**, **30 Days**, **6 Months**, **9 Months**, **1 Year**, **3 Years**, **5 Years**, **7 Years**, or **10 Years**. Beyond 180 days through one year requires eligible Audit Premium licensing; multiyear options additionally require the per-user 10-Year add-on. Apply the firm's record-class schedule — 3 years for communications, 6 years for financial/accounting or governance records, 5 years for CFTC records, and longer only where a specific rule or the firm's records schedule requires it. Record the selected supported capture duration separately from preservation.
+3. Set **Duration** to a documented option: **7 Days**, **30 Days**, **6 Months**, **9 Months**, **1 Year**, **3 Years**, **5 Years**, **7 Years**, or **10 Years**. Beyond 180 days through one year requires eligible Audit Premium licensing; multiyear options additionally require the per-user 10-Year add-on. Apply the firm's record-class schedule — 3 years for communications, 6 years for financial/accounting or governance records, 5 years for most CFTC records (for most records of a swap: its life plus 5 years), and longer only where a specific rule or the firm's records schedule requires it. Record the selected supported capture duration separately from preservation.
 4. Under **Record types**, cover every in-scope type, either explicitly or with **All**. Verify user/operation scope and policy priority:
     - `CopilotInteraction`
     - `ConnectedAIAppInteraction`
@@ -442,10 +442,10 @@ Per the SEC's October 2022 amendments to Rule 17a-4(f) (compliance date 3 May 20
 3. On the container, open **Access policy > Add policy > Time-based retention** (or **Legal hold** for litigation-bound records).
 4. Set the retention period to the regulatory floor:
     - **3 years** for SEC 17a-4(b)(4) communications records (first 2 years readily accessible).
-    - **5 years** for CFTC 1.31 regulatory records.
+    - **5 years** from creation for most CFTC 1.31 regulatory records; for most records of a swap or related cash or forward transaction, until the transaction ends plus at least 5 years; at least 1 year for required oral communications.
     - **6 years** for SEC 17a-4(a) financial / accounting records.
     - **Longer periods** only where a specific rule or the firm's records schedule requires them (for example, an OCC-driven or firm-standard over-retention decision may be documented separately).
-    - **NYDFS 23 NYCRR 500.06** records retention obligation: minimum 5 years for cybersecurity-event records (verify against your firm's NYDFS program).
+    - **NYDFS 23 NYCRR 500.6**: at least 5 years for records from systems designed to reconstruct material financial transactions, and at least 3 years for audit trails designed to detect and respond to cybersecurity events (500.6(b); verify against your firm's NYDFS program).
 5. **Lock** the policy after validation — once locked, retention can be extended but never shortened or removed. The lock action itself is auditable via Azure Activity Log.
 6. Capture the policy state and add to the evidence pack:
 
@@ -458,10 +458,10 @@ Per the SEC's October 2022 amendments to Rule 17a-4(f) (compliance date 3 May 20
 
 ### 10.2 17a-4(f) audit-trail alternative — additional documentation
 
-If the firm relies on the **audit-trail alternative** (rather than WORM), the §10 export pipeline must be accompanied by:
+Whichever preservation option the firm uses (WORM or the audit-trail alternative), keep the following with the §10 export pipeline records:
 
-- **DEO representation** signed by a Designated Executive Officer **OR** a **DTP undertaking** signed by a Designated Third Party.
-- **Independent records-management assessment** (typically by Cohasset Associates or equivalent) covering the end-to-end pipeline (capture → retention → export → preservation → retrieval).
+- **Undertakings under Rule 17a-4(f)(3)(v)**, signed by a Designated Executive Officer (DEO) **or** a Designated Third Party (DTP) and on file with the firm's designated examining authority; where an outside service bureau or other recordkeeping service prepares or maintains the records (including one that owns and operates the servers or other storage devices), also that service's undertaking filed with the SEC under Rule 17a-4(i).
+- **Optional: an independent records-management assessment** (for example, by Cohasset Associates or equivalent) covering the end-to-end pipeline (capture → retention → export → preservation → retrieval). Rule 17a-4(f) doesn't call for one, but it can support the firm's own due diligence.
 
 These documents live outside Microsoft 365 — capture pointers to them in the §11 evidence pack so the audit binder is self-describing.
 
@@ -525,7 +525,7 @@ All artifacts: SHA-256 hashed at capture time; copied to the §10 immutable blob
 | Configuration | Setting |
 |---|---|
 | Unified audit logging | Enabled |
-| Audit retention policy | Record-class-based: apply the preservation schedule from Control 1.7 (3 years for communications, 6 years for financial/accounting or governance records, 5 years for CFTC records, and longer only where a specific rule or the firm's records schedule requires it). Document the capture-window choice separately: native Audit supports 3, 5, 7, and 10 years with the 10-Year add-on, but not 6 years. |
+| Audit retention policy | Record-class-based: apply the preservation schedule from Control 1.7 (3 years for communications, 6 years for financial/accounting or governance records, 5 years for most CFTC records (for most records of a swap: its life plus 5 years), and longer only where a specific rule or the firm's records schedule requires it). Document the capture-window choice separately: native Audit supports 3, 5, 7, and 10 years with the 10-Year add-on, but not 6 years. |
 | 10-Year Audit Log Retention add-on | Required only for users included in that documented 10-year capture-window scope; reconcile against the §1.2 license matrix on every binder refresh |
 | PAYG `AIAppInteraction` | Required (non-Microsoft AI assumed in scope unless explicitly blocked by [Control 1.5](../../../controls/pillar-1-security/1.5-data-loss-prevention-dlp-and-sensitivity-labels.md)) |
 | Dataverse environment audit | Enabled, 730-day minimum retention (or **Forever**), all environments |
@@ -575,14 +575,14 @@ This walkthrough is designed to support compliance with the following — it doe
 | **SEC Rule 17a-3** | Record creation. Audit captures the *creation* events for required books and records. |
 | **SEC Rule 17a-4(a)** | Financial / accounting records — 6-year retention. §10 retention floor table. |
 | **SEC Rule 17a-4(b)(4)** | Communications records — 3-year retention (first 2 years readily accessible). Agent conversation logs typically qualify as communications. |
-| **SEC Rule 17a-4(f) (October 2022 amendments, compliance date 3 May 2023)** | Permits WORM storage **OR** the audit-trail alternative with DEO/DTP and independent records-management assessment. §10 implements both options. |
+| **SEC Rule 17a-4(f) (October 2022 amendments, compliance date 3 May 2023)** | Permits WORM storage **OR** the audit-trail alternative; with either, DEO or DTP undertakings must be on file under Rule 17a-4(f)(3)(v). An independent records-management assessment is optional. §10 implements both options. |
 | **SOX 302/404** | Internal controls over AI system logging. §11 evidence pack supports management certification. |
 | **GLBA 501(b) / Safeguards Rule** | Security safeguards including audit trails for non-public personal information access. §3 + §11. |
-| **OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) / Federal Reserve SR 26-2 (formerly SR 11-7)** | Model risk management — model identity, version, and use must be auditable. Audit captures `ModelProviderName`; full model identification supplemented by the Control 2.6 model-card store (audit log alone does **not** satisfy Fed SR 26-2 (formerly SR 11-7) model inventories for M365 Copilot). |
-| **CFTC Rule 1.31** | 5-year retention of regulatory records (FCMs, swap dealers, CPOs) in tamper-evident format with complete metadata. §10 retention floor. |
-| **NYDFS 23 NYCRR 500.06** | Records retention for cybersecurity events — 5 years. §10 retention floor. |
+| **OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) / Federal Reserve SR 26-2 (formerly SR 11-7)** | Model risk management guidance; generative AI and agentic AI models are outside its scope, so record that and apply the firm's own model risk policy where it covers them. Audit records include `ModelProviderName`; `ModelName` and `ModelVersion` aren't available in Microsoft 365 Copilot scenarios, so the Control 2.6 model-card store supplements the audit log. |
+| **CFTC Rule 1.31** | Retention of regulatory records by records entities (for example, FCMs, swap dealers and CPOs), with systems that keep electronic records authentic and reliable: 5 years from creation for most records, the life of a swap or related cash or forward transaction plus 5 years for most of its records, and 1 year for required oral communications; electronic records stay readily accessible for the whole period. §10 retention floor. |
+| **NYDFS 23 NYCRR 500.6** | Audit trail — at least 5 years for records that reconstruct material financial transactions and at least 3 years for cybersecurity-event audit trails (500.6(b)). §10 retention floor. |
 | **NYDFS 500.16** | Incident response plan — supported by the §11 evidence pack and the [3.4](../../../controls/pillar-3-reporting/3.4-incident-reporting-and-root-cause-analysis.md) handoff. |
-| **NYDFS 500.17** | Notice of cybersecurity event to the Department within 72 hours — audit evidence supports the required reconstruction. |
+| **NYDFS 500.17** | Notice to the superintendent no later than 72 hours after determining that a cybersecurity incident (as defined in 500.1(g)) has occurred — audit evidence supports the required reconstruction. |
 | **FFIEC IT Examination Handbook** | Information security audit-trail expectations — §11 evidence pack designed to map. |
 | **IRS Rev. Proc. 97-22 / 98-25** | Electronic record retention for tax purposes — §10 immutable blob layer supports the records-integrity requirements. |
 
