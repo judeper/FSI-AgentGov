@@ -17,7 +17,7 @@ name: Autodoc Redirect Verify
 # verifier is run from the base (main) checkout and the diff is read via the API.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, labeled, ready_for_review]
   workflow_dispatch:
     inputs:
