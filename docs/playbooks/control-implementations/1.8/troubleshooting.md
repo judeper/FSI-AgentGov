@@ -584,7 +584,7 @@ Microsoft Support typical first response is per the contracted SLA (Premier: sev
 - **FINRA RN 24-09 (June 2024)** — existing rules apply to generative-AI tools; no separate AI rule. (RN 25-07 (April 2025) workplace modernization is contextual only.)
 - **SEC Rule 17a-3 / 17a-4** — broker-dealer recordkeeping including WORM preservation.
 - **GLBA 501(b)** — safeguards rule; customer-information protection.
-- **OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) / Federal Reserve SR 26-2 (formerly SR 11-7)** — model risk management for AI/ML.
+- **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** — model risk management for models within its scope; AI agents follow the firm's own model risk management policy.
 - **CFTC Regulation 1.31** — recordkeeping for CFTC-regulated activity.
 
 ---

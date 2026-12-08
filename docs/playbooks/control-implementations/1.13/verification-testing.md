@@ -21,7 +21,7 @@ Verification of SIT and pattern-recognition coverage exists to surface failure m
 7. **No negative corpus.** Only positive matches are tested, so false-positive rate is unknown and Zone 3 block actions create denial-of-service to legitimate agent queries. Detected by every `*-NEG-*` and the `-negative-` half of each pair.
 8. **EDM hash drift.** The EDM Upload Agent runs against a stale schema or stale source extract, producing a hash set that no longer matches production data. Detected by `1.13-NEG-02`.
 9. **Missing deployment evidence.** A successful local text test is mistaken for stored-file classification, policy enforcement, or retained interaction content. Detected by `1.13-PRE-07`.
-10. **Trainable classifier without OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7) model-risk evidence.** A custom trainable classifier is deployed without documented training-data lineage, validation set, or model-risk sign-off, breaching the FSI Governance Gate defined in the control spec. Detected by `1.13-TC-01..04`.
+10. **Trainable classifier without model-risk evidence.** A custom trainable classifier is deployed without documented training-data lineage, validation set, or model-risk sign-off under the firm's own model risk management policy, breaching the FSI Governance Gate defined in the control spec; classifier models can fall within OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope). Detected by `1.13-TC-01..04`.
 
 ---
 
@@ -1219,7 +1219,7 @@ The following 15 patterns are **non-conformance** to Control 1.13 and must be re
 6. **Invented confidence bands.** Ignoring Microsoft's mapping (≤65 Low, 66–75 Medium, 76–100 High), or assuming every SIT offers all three patterns.
 7. **EDM with no near-miss test.** EDM classifiers deployed to Zone 3 without `1.13-EDM-02` having ever been run.
 8. **DLP-for-Copilot scope confusion.** Replacing valid initiating-user scope with an agent GUID/site URL, or mistaking prompt-SIT inspection for file grounding inspection (NEG-05).
-9. **Training trainable classifiers with production documents.** Seed sites containing real customer NPI (violates Control 1.7 secure-handling and OCC Bulletin 2026-13 (formerly OCC 2011-12) model-risk standards).
+9. **Training trainable classifiers with production documents.** Seed sites containing real customer NPI violate Control 1.7 secure-handling and the model-risk standards in the firm's own model risk management policy; classifier models can fall within OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope).
 10. **Skipping classifier lifecycle checks.** Leaving policies bound to an actually retired/replaced classifier; do not assume every GA transition changes its GUID (NEG-03).
 11. **Screenshots without manifest hash entry.** Evidence files omitted from `evidenceArtifacts`. The sample validator checks listed artifacts only; reconcile the evidence directory with the manifest separately.
 12. **Unsupported tests recorded as pass.** Unavailable classifier types, rollout gaps, missing fixtures, and incomplete audit ingestion must be explicit.
@@ -1245,7 +1245,7 @@ The following 15 patterns are **non-conformance** to Control 1.13 and must be re
   - [Control 4.6 — Grounding Scope Governance](../../../controls/pillar-4-sharepoint/4.6-grounding-scope-governance.md)
 - **Framework**
   - AI Incident Response Playbook — invoked by `1.13-IR-01`
-  - FSI Governance Gate (control spec §3) — gates trainable-classifier deployment per OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7)
+  - FSI Governance Gate (control spec §3) — gates trainable-classifier deployment under the firm's own model risk management policy; classifier models can fall within OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)
 
 ---
 

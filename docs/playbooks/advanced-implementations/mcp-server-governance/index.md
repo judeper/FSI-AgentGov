@@ -63,7 +63,7 @@ Without connector governance, business users could create MCP servers that conne
 | **FINRA 4511** | Recordkeeping for agent-to-MCP-server interactions |
 | **SEC 17a-4** | Retention of communications routed through MCP servers |
 | **GLBA 501(b)** | Safeguards for customer data accessed via MCP connections |
-| **OCC Bulletin 2026-13 (formerly OCC 2011-12)** | Model risk assessment for agents using external data sources |
+| **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** | Model risk assessment for agents using external data sources, under the firm's own model risk management policy |
 | **SOX 302/404** | Internal controls over financial data accessed by agents |
 
 !!! note "Implementation Caveat"
@@ -246,7 +246,7 @@ The following are required evidence signals to validate, not a guaranteed native
 | Data source accessed | Which data source the MCP server queried | SEC 17a-4 — communication records |
 | Authentication event | OAuth token issuance or API key usage | GLBA 501(b) — access safeguards |
 | DLP policy evaluation | Connector policy enforcement result | SOX 404 — internal controls |
-| Error / failure event | MCP server call failures | OCC Bulletin 2026-13 (formerly OCC 2011-12) — model performance |
+| Error / failure event | MCP server call failures | OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) — model performance; for AI agents, the firm's own policy |
 
 ### Purview Integration
 

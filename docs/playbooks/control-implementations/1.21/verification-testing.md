@@ -1240,7 +1240,7 @@ After the manifest is built it must be either: (a) committed to an immutable Azu
 |---|---|---|---|
 | Per-test JSON evidence records | 6 years | FINRA 4511, SEC 17a-4(f), CFTC 1.31 | Audit Premium 10y add-on **or** Sentinel `Logs` workspace ≥ 2190d **or** immutable Azure blob with legal-hold. |
 | Cycle manifest + summary | 6 years | Chain-of-custody pin | Same as evidence records; manifest must be in an immutable / signed location. |
-| Tabletop artifacts (IR-01, IR-02) | 6 years | SEC Reg S-P 2024, OCC Bulletin 2026-13 (formerly OCC 2011-12) | Same as evidence records; must include legal-counsel sign-off reference. |
+| Tabletop artifacts (IR-01, IR-02) | 6 years | SEC Reg S-P 2024 | Same as evidence records; must include legal-counsel sign-off reference. |
 | Pattern library versions | Lifetime of any cycle that referenced them + 6 years | Reproducibility of detection tests | Source-controlled repository with tag-based version pinning. |
 | Validator source code | Lifetime of any cycle that ran it + 6 years | Reproducibility of evidence | Source-controlled repository with tag-based version pinning; tag referenced in cycle manifest's `tooling` section. |
 

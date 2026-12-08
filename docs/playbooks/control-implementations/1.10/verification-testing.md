@@ -32,7 +32,7 @@ Each test below maps explicitly to the failure mode it detects and records the n
 
 ## 1. Re-Verification Cadence
 
-Communication Compliance signals are **non-static**. Microsoft ships classifier updates, the Copilot interactions template gained scope additions (Enterprise AI apps, Other AI apps), and Policy Match Preservation defaults shifted in 2025. Each test runs on its own cadence rather than a single annual binder refresh, aligned to OCC Bulletin 2026-13 (formerly OCC 2011-12) / Federal Reserve SR 26-2 (formerly SR 11-7) ongoing-monitoring expectations for model and supervisory systems.
+Communication Compliance signals are **non-static**. Microsoft ships classifier updates, the Copilot interactions template gained scope additions (Enterprise AI apps, Other AI apps), and Policy Match Preservation defaults shifted in 2025. Each test runs on its own cadence rather than a single annual binder refresh, aligned to the ongoing-monitoring expectations in the firm's own model risk management policy for model and supervisory systems. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 | Test ID | Frequency | Owner role | Evidence retention | Regulatory driver |
 |---|---|---|---|---|

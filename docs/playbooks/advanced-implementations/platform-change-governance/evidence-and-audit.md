@@ -26,8 +26,8 @@ This document maps Platform Change Governance artifacts to FSI regulatory requir
 
 | Regulation | Applicability | Evidence Required |
 |------------|---------------|-------------------|
-| **OCC Bulletin 2026-13 (formerly OCC 2011-12)** | Model risk if AI/ML components affected | Decision rationale for changes impacting AI systems |
-| **Fed SR 26-2 (formerly SR 11-7)** | Model risk management | Change assessment documentation |
+| **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** | Model risk if ML components affected; generative and agentic AI components fall under the firm's own model risk management policy | Decision rationale for changes impacting AI systems |
+| **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** | Model risk management; for AI agents, the firm's own policy | Change assessment documentation |
 | **CFTC 1.31** | Electronic recordkeeping (if applicable) | Same evidence as SEC 17a-4 |
 
 ---

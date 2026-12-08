@@ -190,7 +190,7 @@ Compliance Officer
 |------------|--------------|-----------------|
 | **FINRA 3110** | AI supervision requirements | Update supervision procedures |
 | **SEC AI Priorities** | Examination focus areas | Align documentation |
-| **OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7)** | Model risk guidance | Review validation procedures |
+| **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** | Model risk guidance | Review validation procedures in the firm's own model risk management policy |
 | **State Regulations** | NYDFS, state-specific requirements | Verify compliance |
 | **Industry Standards** | NIST AI RMF, ISO updates | Gap assessment |
 

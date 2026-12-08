@@ -436,7 +436,7 @@ $results | Where-Object { $_.Severity -eq 'High' } |
 - Subscribe to Microsoft Power Platform release notes and publish a quarterly maker briefing on new checker rules.
 - Embed a solution checker step in the CI pipeline (Power Platform Build Tools / Azure DevOps) that runs against the source-controlled solution before any deployment attempt.
 
-**Regulatory-Evidence Implications.** Solution checker results are part of the SDLC evidence trail expected under SOX §404 ITGC for change management. Capture the checker report (PDF or JSON export) and link it to the corresponding change ticket. For models embedded in solutions, the checker trail also informs OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7) model validation evidence (model implementation review).
+**Regulatory-Evidence Implications.** Solution checker results are part of the SDLC evidence trail expected under SOX §404 ITGC for change management. Capture the checker report (PDF or JSON export) and link it to the corresponding change ticket. For models embedded in solutions, the checker trail also informs model validation evidence (model implementation review) under the firm's own model risk management policy. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 **Cross-references.** [Control 2.3](../../../controls/pillar-2-management/2.3-change-management-and-release-planning.md) · [Control 2.15](../../../controls/pillar-2-management/2.15-environment-routing.md)
 

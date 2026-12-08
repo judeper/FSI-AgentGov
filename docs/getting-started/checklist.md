@@ -219,7 +219,7 @@ Before starting Phase 1, confirm the following:
     - [ ] Identify model inputs and outputs
     - [ ] Define performance baseline
     - [ ] For Zone 3: Plan model validation
-- [ ] If OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7) applicable:
+- [ ] If OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) applies:
 
     !!! warning "AI scope carve-out"
         OCC Bulletin 2026-13 and Fed SR 26-2 (April 2026) explicitly exclude generative AI and agentic AI models from their scope. Future dedicated AI guidance is anticipated. Consult your compliance counsel on which model-risk obligations currently apply to your AI agents.
