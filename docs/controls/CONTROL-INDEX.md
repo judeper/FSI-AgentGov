@@ -252,8 +252,8 @@ The framework covers compliance requirements for:
 - **SEC**: Rules 17a-3/4, 10b-5, Reg BI, Reg S-P
 - **SOX**: Sections 302, 404 (internal controls and reporting)
 - **GLBA**: Sections 501, 504, 505 (safeguards and privacy)
-- **OCC**: Bulletin 2026-13 (formerly Bulletin 2011-12) (model risk management)
-- **Federal Reserve**: SR 26-2 (formerly SR 11-7) (model risk, fair lending)
+- **OCC**: OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)
+- **Federal Reserve**: OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)
 - **FDIC**: FIL-15-2026 (FDIC adoption of revised interagency Model Risk Management guidance, April 17, 2026; rescinds FIL-22-2017)
 
 ---

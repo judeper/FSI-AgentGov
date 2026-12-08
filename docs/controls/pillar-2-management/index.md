@@ -22,7 +22,7 @@ Pillar 2 governs the operational processes required to manage AI agents througho
 | Consumption Governance | 2.27 | Consumption-entitlement governance for metered/premium Copilot spend |
 
 !!! note
-    Controls 2.6 and 2.11 address model risk management guidance (OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7)) but cover
+    Controls 2.6 and 2.11 address the firm's own model risk management policy, because OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents, but they cover
     qualitative controls only. Organizations using AI agents for credit decisions or trading should
     supplement with comprehensive quantitative model validation programs.
 
