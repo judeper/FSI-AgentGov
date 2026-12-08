@@ -104,7 +104,7 @@ The following overviews state the Microsoft framing (paraphrased), the typical F
 
 **Default FSI Zone.** **Zone 3 — mandatory** with the autonomy guardrail below. Internal-only sandbox capabilities with no production decision rights may live in Zone 2 only as proofs of concept; production deployment is Zone 3 only.
 
-**Regulatory exposure (headline).** Highest residual risk in the framework. Any consumer-impacting output triggers OCC Bulletin 2026-13 (formerly OCC 2011-12) and Fed SR 26-2 (formerly SR 11-7) model risk validation; multi-agent chains create cascading model-risk and accountability concerns that current regulator guidance does not yet address with precedent.
+**Regulatory exposure (headline).** Highest residual risk in the framework. Any consumer-impacting output should trigger validation under the firm's own model risk management policy; multi-agent chains create cascading model-risk and accountability concerns that current regulator guidance does not yet address with precedent. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 !!! warning "Pattern 6 autonomy guardrail (FSI-AgentGov)"
     Fully autonomous customer-impacting Pattern 6 deployments are not currently supported in Zone 3 without documented regulator pre-approval.

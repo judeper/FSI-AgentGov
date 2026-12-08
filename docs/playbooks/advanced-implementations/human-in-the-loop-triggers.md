@@ -109,7 +109,7 @@ Agent executes action; subset of actions flagged for post-hoc human review.
 Agent monitors confidence scores or risk indicators and escalates when thresholds are breached.
 
 - **Zone requirement:** Required for Zone 2-3 customer interactions
-- **Regulatory driver:** Fed SR 26-2 (formerly SR 11-7) model risk management
+- **Regulatory driver:** the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents
 - **Implementation:** Confidence scoring, anomaly detection, risk scoring
 
 ---

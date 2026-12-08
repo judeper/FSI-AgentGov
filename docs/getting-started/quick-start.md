@@ -152,7 +152,7 @@ Consult your Compliance Officer to confirm which apply. Note: FDIC, NCUA, state 
 - SEC Rule 17a-3/4
 - SOX 302/404
 - GLBA 501(b)
-- OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly Fed SR 11-7) (if applicable — note: both documents explicitly exclude generative AI and agentic AI from scope; apply analogous MRM principles as best practice and consult compliance counsel)
+- OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope): if applicable to non-AI models; for AI agents, apply the firm's own model risk management policy and consult compliance counsel
 
 ---
 

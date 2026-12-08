@@ -47,7 +47,7 @@
 
 ## §1 Re-verification cadence
 
-IRM signals are **non-static**. Microsoft ships analytics-model updates, indicator catalogs evolve, Adaptive Protection thresholds are tunable, and Forensic Evidence's 120-day clip-deletion ceiling creates a ticking-clock evidence horizon. The cadence below reflects OCC Bulletin 2026-13 (formerly OCC 2011-12) / Federal Reserve SR 26-2 (formerly SR 11-7) ongoing-monitoring expectations for model-driven supervisory systems and the firm's Written Supervisory Procedures.
+IRM signals are **non-static**. Microsoft ships analytics-model updates, indicator catalogs evolve, Adaptive Protection thresholds are tunable, and Forensic Evidence's 120-day clip-deletion ceiling creates a ticking-clock evidence horizon. The cadence below reflects the firm's own model risk management policy for model-driven supervisory systems and the firm's Written Supervisory Procedures. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 | TC | Frequency | Primary owner (canonical) | Counter-signer | Records-scope retention | Regulatory driver |
 |---|---|---|---|---|---|
@@ -303,7 +303,7 @@ FINRA 3110 (supervisory designation) · SOX 404 (segregation of duties) · NYDFS
    - Risky AI usage indicators (Copilot / agent prompt categories).
    - Risky browser usage indicators.
    - Risky Agents indicators (default-applied — see TC-4).
-4. Attest indicator weights and time-bound thresholds align with the firm's WSP and the latest OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7) model-tuning memo.
+4. Attest indicator weights and time-bound thresholds align with the firm's WSP and the latest model-tuning memo under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 #### Expected
 
@@ -824,7 +824,7 @@ OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7) (mo
 
 #### Regulatory tie-in
 
-OCC Bulletin 2026-13 (formerly OCC 2011-12) (dynamic risk response) · GLBA 501(b) · NYDFS 500.06.
+The firm's own model risk management policy (dynamic risk response); OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents · GLBA 501(b) · NYDFS 500.06.
 
 ---
 
@@ -1021,7 +1021,7 @@ NYDFS 500.06 / 500.16 · FFIEC · [Control 2.26](../../../controls/pillar-2-mana
 
 #### Regulatory tie-in
 
-SOX §§302 / 404 · OCC Bulletin 2026-13 (formerly OCC 2011-12) · NYDFS 500.06 · [Control 2.6](../../../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md).
+SOX §§302 / 404 · the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents · NYDFS 500.06 · [Control 2.6](../../../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md).
 
 ---
 
@@ -1113,7 +1113,7 @@ The following officers sign the annual IRM program attestation:
 | Chief Information Security Officer (CISO) | Technical control state across TC-1 → TC-19; Sentinel correlation health (TC-19). |
 | Privacy Officer | Pseudonymization integrity (TC-18); state-law jurisdiction matrix (TC-13); employee-notice mechanism operating. |
 | General Counsel (GC) | Legal interpretation of state monitoring statutes; Forensic Evidence dual-auth chain (TC-12); legal-hold preservation paths. |
-| AI Governance Lead | Risky Agents / Risky AI usage policy posture (TC-4 / TC-5); Triage Agent fidelity (TC-14); model-risk alignment with OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7). |
+| AI Governance Lead | Risky Agents / Risky AI usage policy posture (TC-4 / TC-5); Triage Agent fidelity (TC-14); model-risk alignment with the firm's own model risk management policy, as **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents. |
 | Internal Audit | Independent verification of evidence integrity and SoD; pull-test results (TC-21); SOX 404 self-assessment (TC-20). |
 | Audit Committee Chair | Acceptance of self-assessment memo and remediation plan (TC-20). |
 
@@ -1264,7 +1264,7 @@ This scaffold does **not** test TC-12: complete its manual request/decision/capt
 | SEC Reg S-P (2024 amendments) | TC-6, TC-7, TC-9, TC-17, TC-18, TC-21 |
 | GLBA §501(b) (Safeguards Rule) | TC-5, TC-6, TC-7, TC-9, TC-10, TC-13, TC-15, TC-18 |
 | SOX §§302 / 404 | TC-2, TC-20 |
-| OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) / Federal Reserve SR 26-2 (formerly SR 11-7) | TC-3, TC-4, TC-14, TC-15, TC-20, TC-21 |
+| **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** and, for AI agents, the firm's own model risk management policy | TC-3, TC-4, TC-14, TC-15, TC-20, TC-21 |
 | CFTC Regulation 1.31 | TC-1, TC-12, TC-21 (records preservation context) |
 | NYDFS 23 NYCRR 500.06 | TC-1, TC-8, TC-10, TC-11, TC-13, TC-19, TC-20, TC-21 |
 | NYDFS 23 NYCRR 500.16 | TC-19 |

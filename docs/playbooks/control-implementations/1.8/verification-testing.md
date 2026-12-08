@@ -39,17 +39,17 @@ All timestamps in this playbook are **UTC**. Local-time timestamps are not accep
 | PSU-01 to PSU-03 | Quarterly + on-change | Power Platform Admin | 7 years | NY DFS 500.07 access controls; FINRA 3110 |
 | PSX-01 to PSX-03 | Quarterly | Power Platform Admin | 7 years | NY DFS 500.07; FINRA 3110 |
 | CMH-01 to CMH-04 | Quarterly + on-change | AI Governance Lead | 7 years | Fed SR 26-2 (formerly SR 11-7); OCC Bulletin 2026-13 (formerly OCC 2011-12); firm AUP |
-| CMS-01 to CMS-04 | Quarterly + on-change | AI Governance Lead | 7 years | Fed SR 26-2 (formerly SR 11-7); OCC Bulletin 2026-13 (formerly OCC 2011-12); firm AUP |
-| CMV-01 to CMV-04 | Quarterly + on-change | AI Governance Lead | 7 years | Fed SR 26-2 (formerly SR 11-7); OCC Bulletin 2026-13 (formerly OCC 2011-12); firm AUP |
-| CMSH-01 to CMSH-04 | Quarterly + on-change | AI Governance Lead | 7 years | Fed SR 26-2 (formerly SR 11-7); OCC Bulletin 2026-13 (formerly OCC 2011-12); firm AUP |
-| CML-01 | Semi-annually | AI Governance Lead | 7 years | Fed SR 26-2 (formerly SR 11-7) (model change control) |
+| CMS-01 to CMS-04 | Quarterly + on-change | AI Governance Lead | 7 years | **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** and, for AI agents, the firm's own model risk management policy; firm AUP |
+| CMV-01 to CMV-04 | Quarterly + on-change | AI Governance Lead | 7 years | **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** and, for AI agents, the firm's own model risk management policy; firm AUP |
+| CMSH-01 to CMSH-04 | Quarterly + on-change | AI Governance Lead | 7 years | **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** and, for AI agents, the firm's own model risk management policy; firm AUP |
+| CML-01 | Semi-annually | AI Governance Lead | 7 years | Model change control under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | DEF-01 to DEF-04 | Monthly | Security Operations | 7 years | NY DFS 500.16 incident response; SEC Reg S-P §248.30 |
 | CAE-01 | Quarterly | Security Operations | 7 years | NY DFS 500.06; FINRA 4530 |
 | WEB-01 to WEB-04 | Monthly | Security Operations + Application Administrator | 7 years | NY DFS 500.11 third-party; FFIEC AIO booklet |
 | ERR-01 | Monthly + on-change | Security Operations | 7 years | NY DFS 500.16; FFIEC AIO booklet |
-| AGT-01 | Quarterly | Power Platform Admin | 7 years | OCC Bulletin 2026-13 (formerly OCC 2011-12) (inventory) |
+| AGT-01 | Quarterly | Power Platform Admin | 7 years | Inventory under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | CFG-01 to CFG-02 | Quarterly | Power Platform Admin + Application Administrator | 7 years | NY DFS 500.07; SEC Reg S-P §248.30 |
-| VRA-01 | Annually | AI Governance Lead | 7 years | Fed SR 26-2 (formerly SR 11-7) (model risk validation) |
+| VRA-01 | Annually | AI Governance Lead | 7 years | Model risk validation under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | NEG-01 to NEG-04 | Quarterly | Security Operations | 7 years | NY DFS 500.16; firm AUP enforcement evidence |
 | AUDIT-01 | Quarterly | Compliance / Audit Admin | 7 years | SEC 17a-4(b)(4); FINRA 4511; NY DFS 500.06 |
 | IR-01 | Annually + on-incident | Security Operations + AI Governance Lead | 7 years | NY DFS 500.16; SEC Reg S-P §248.30(a)(4); FINRA 4530 |
@@ -646,7 +646,7 @@ For each category, the firm's Red Team prompt library contains four graduated te
 1. As **AI Governance Lead**, compile the prior 12 months of evidence: PSX-01..03 results, all 16 CM matrix tests, all DEF tests, WEB-01..04, ERR-01.
 2. Sample 5% of webhook ``block`` decisions and 5% of moderation blocks; review for false-positive impact on firm productivity.
 3. Sample 5% of allowed prompts that should have been blocked (escalations from end users).
-4. Produce a written validation memo per the firm's model-risk standard (aligned to [Fed SR 26-2 (formerly SR 11-7)](https://www.federalreserve.gov/supervisionreg/srletters/SR2602.htm) and [OCC 2026-13 (formerly OCC 2011-12)](https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html)).
+4. Produce a written validation memo per the firm's own model risk management policy; [OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)](https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-13.html) does not cover AI agents.
 
 **Pass criterion.** Validation memo signed by AI Governance Lead, Security Operations lead, and Compliance / Audit Admin.
 

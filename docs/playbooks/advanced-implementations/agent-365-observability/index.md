@@ -47,7 +47,7 @@ Microsoft documents two distinct telemetry paths ([Agent observability](https://
 | **FINRA 3110** | Capture interaction patterns for supervision |
 | **SEC 17a-3/4** | Retain telemetry for regulatory examination |
 | **SOX 302/404** | Monitor agent reliability for internal controls |
-| **OCC Bulletin 2026-13 (formerly OCC 2011-12)** | Performance metrics for model risk management |
+| **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** | Performance metrics for model risk management; for AI agents, the firm's own policy |
 | **GLBA 501(b)** | Security event monitoring |
 
 ---
