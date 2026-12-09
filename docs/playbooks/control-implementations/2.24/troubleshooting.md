@@ -353,7 +353,7 @@ The three-surface model (tenant Copilot hub → environment via PPAC → per-age
 
 | Cause | Evidence | Resolution |
 |---|---|---|
-| GA promotion changed default behaviour. | GQ-05 message. | Re-validate per Control 2.6 (Fed SR 26-2 (formerly SR 11-7) model change). Update catalog. Communicate to supervisors (§9). |
+| GA promotion changed default behaviour. | GQ-05 message. | Re-validate per Control 2.6 as a model change under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents. Update catalog. Communicate to supervisors (§9). |
 | Preview deprecated; Microsoft removed. | GQ-05 deprecation notice. | Migrate dependent agents *before* removal date; document migration in MRM record. |
 | Preview opt-in left enabled past go-live; should have been re-evaluated. | Catalog review history. | Run §X attestation; either accept (with MRM record) or disable. |
 | Tenant auto-enrolled into preview without admin consent. | KQL-01 service-principal actor. | Opt out; raise with Microsoft; document. |
@@ -568,7 +568,7 @@ The three-surface model (tenant Copilot hub → environment via PPAC → per-age
 
 ### §11.4 Resolution steps
 
-- For each orphan: produce a retrospective MRM change record under Control 2.6, including risk acceptance signed by AI Governance Lead. **Do not** silently close — every orphan is itself an Fed SR 26-2 (formerly SR 11-7) finding.
+- For each orphan: produce a retrospective MRM change record under Control 2.6, including risk acceptance signed by AI Governance Lead. **Do not** silently close — every orphan is itself a finding under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 - Tighten workflow to make MRM evidence a hard gate for in-scope features.
 - Add `MrmInScope` flag to the catalog and to `Get-Agt224FeatureSnapshot`.
 - Cascade to §9 (supervisor re-notification once MRM record is closed).

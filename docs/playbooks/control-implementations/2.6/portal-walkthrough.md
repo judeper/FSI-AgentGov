@@ -8,7 +8,7 @@
     | What the firm must do (people, not platforms) | Where it lives |
     |---|---|
     | **Model Risk Management Committee** — formal model definition, tiering, approval, retirement decisions | Firm's MRM charter and minutes |
-    | **Independent model validation function** — SR 26-2 (formerly SR 11-7) *independence* test (organizationally and functionally separate from model owner / developer) | Firm's second-line MRM staff (internal is sufficient; third-party is one way, not the only way, to demonstrate independence) |
+    | **Independent model validation function** — *independence* test under the firm's own model risk management policy (organizationally and functionally separate from model owner / developer); **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents | Firm's second-line MRM staff (internal is sufficient; third-party is one way, not the only way, to demonstrate independence) |
     | **Effective challenge** — critical, objective review by qualified personnel not involved in model development | MRM Committee or independent reviewer working papers |
     | **Three-lines-of-defense governance** — first line (model owner/developer), second line (MRM/validation/compliance), third line (Internal Audit) | Firm's risk taxonomy and reporting lines |
     | **Registered-principal supervisory review** under FINRA Rule 3110 for any AI-agent business activity | WSPs and supervisory log (see Control 2.12) |
@@ -24,7 +24,7 @@
 
 ## Document Map
 
-| § | Section | SR 26-2 (formerly SR 11-7) pillar | Verification Criterion |
+| § | Section | Model risk management pillar (firm's own policy) | Verification Criterion |
 |---|---|---|---|
 | 0 | [Pre-flight Prerequisites](#0-pre-flight-prerequisites) | All | VC-1, VC-2 |
 | 1 | [Conceptual Soundness Evidence Surfaces](#1-conceptual-soundness-evidence-surfaces) | Conceptual soundness | VC-3, VC-4 |
@@ -102,7 +102,7 @@ This designation is a **regulatory prerequisite**, not a Microsoft tooling step.
 
 ## 1. Conceptual Soundness Evidence Surfaces
 
-SR 26-2 (formerly SR 11-7) conceptual soundness asks whether the model is appropriately designed for its intended use, with reasonable assumptions and clearly documented limitations. The surfaces below produce **inventory and design evidence** the MRM Committee uses to evaluate conceptual soundness. They do not perform the evaluation.
+Under the firm's own model risk management policy, conceptual soundness asks whether the model is appropriately designed for its intended use, with reasonable assumptions and clearly documented limitations; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. The surfaces below produce **inventory and design evidence** the MRM Committee uses to evaluate conceptual soundness. They do not perform the evaluation. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 ### 1.1 Microsoft Purview DSPM for AI inventory
 
@@ -177,7 +177,7 @@ The Agent Card is the firm's **authoritative model inventory record** for each i
 
 ## 2. Ongoing Monitoring Evidence Surfaces
 
-SR 26-2 (formerly SR 11-7) ongoing monitoring asks whether the model continues to perform as intended after deployment. The surfaces below produce **operational telemetry** the MRM Committee uses to detect drift, degradation, and abnormal behavior.
+Under the firm's own model risk management policy, ongoing monitoring asks whether the model continues to perform as intended after deployment; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. The surfaces below produce **operational telemetry** the MRM Committee uses to detect drift, degradation, and abnormal behavior.
 
 ### 2.1 Copilot Studio Analytics — summary and event-trigger reports
 
@@ -202,11 +202,11 @@ SR 26-2 (formerly SR 11-7) ongoing monitoring asks whether the model continues t
     Monitor data is available for up to **360 days**; session details and transcript information in Copilot Studio are available for the last **28 days**. Dataverse transcript retention is separate. Ongoing-monitoring evidence required beyond these windows — session transcripts, KPI trend snapshots, threshold-breach records — must be exported to Log Analytics or the retention path described in [§5](#5-validation-evidence-retention-path) before the applicable window closes. Validation memos and MRM Committee minutes are not stored in Copilot Studio Analytics and must be routed to the §5 retention path directly.
 
 !!! warning "Analytics is the evidence — not the validation"
-    Copilot Studio Analytics produces operational telemetry. It is one input the MRM Committee uses to perform ongoing monitoring under SR 26-2 (formerly SR 11-7). The committee's review, judgment, and effective challenge are the validation — Analytics dashboards are not.
+    Copilot Studio Analytics produces operational telemetry. It is one input the MRM Committee uses to perform ongoing monitoring under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. The committee's review, judgment, and effective challenge are the validation — Analytics dashboards are not.
 
 #### 2.1.1 Granting read-only Analytics access to independent validators (Analytics Viewer sharing role)
 
-The Model Risk Manager, Internal Audit, and the MRM Committee secretariat typically need read-only visibility into the Copilot Studio Analytics page **without** being granted Co-owner or edit rights on the agent. Granting edit rights to the independent validation function violates the SR 26-2 (formerly SR 11-7) effective-challenge principle (a validator must not also hold operational change rights on the model under review).
+The Model Risk Manager, Internal Audit, and the MRM Committee secretariat typically need read-only visibility into the Copilot Studio Analytics page **without** being granted Co-owner or edit rights on the agent. Granting edit rights to the independent validation function violates the effective-challenge principle in the firm's own model risk management policy (a validator must not also hold operational change rights on the model under review); OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 **Portal path:** [Copilot Studio](https://copilotstudio.microsoft.com) → select agent → **three-dots (...)** menu (top-right of the agent header) → **Share**.
 
@@ -217,7 +217,7 @@ The Model Risk Manager, Internal Audit, and the MRM Committee secretariat typica
 5. Save and capture a screenshot of the Share dialog as evidence in the validation work-paper.
 
 !!! warning "Individual users only — security groups are not supported"
-    The Analytics Viewer role **can only be assigned to individual users**. Microsoft Entra security groups, distribution lists, and Microsoft 365 groups are **not** valid assignment targets. Maintain a named-individual attestation list (suggested location: the Agent Card, §1.3) and review at the agent's quarterly governance cycle. The list supports examiner traceability of who held read-only Analytics access during any supervisory or validation period and helps meet OCC Bulletin 2026-13 / SR 26-2 (formerly OCC 2011-12 / SR 11-7) documentation expectations for the model-validation function.
+    The Analytics Viewer role **can only be assigned to individual users**. Microsoft Entra security groups, distribution lists, and Microsoft 365 groups are **not** valid assignment targets. Maintain a named-individual attestation list (suggested location: the Agent Card, §1.3) and review at the agent's quarterly governance cycle. The list supports examiner traceability of who held read-only Analytics access during any supervisory or validation period and helps meet documentation expectations in the firm's own model risk management policy for the model-validation function; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 Reference: [Microsoft Learn — Share an agent](https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots).
 
@@ -246,7 +246,7 @@ Reference: [Microsoft Foundry observability](https://learn.microsoft.com/en-us/a
 
 ## 3. Outcomes Analysis Evidence Surfaces
 
-SR 26-2 (formerly SR 11-7) outcomes analysis compares model output to actual outcomes (or to a reference standard) to assess accuracy. The surfaces below produce **evaluator runs** the MRM Committee uses to assess outcome quality.
+Under the firm's own model risk management policy, outcomes analysis compares model output to actual outcomes (or to a reference standard) to assess accuracy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. The surfaces below produce **evaluator runs** the MRM Committee uses to assess outcome quality.
 
 ### 3.1 Foundry built-in evaluators
 
@@ -302,7 +302,7 @@ Capture each re-validation as a discrete validation memo retained under §5.
 
 ## 4. Vendor Model Governance (SR 26-2, formerly SR 11-7) {#4-vendor-model-governance-sr-26-2}
 
-SR 26-2 (formerly SR 11-7) applies to vendor and externally developed models with the same rigor as internal models. The validation function must assess the vendor model and document independence.
+The firm's own model risk management policy should apply to vendor and externally developed models with the same rigor as internal models; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. The validation function must assess the vendor model and document independence.
 
 ### 4.1 Capture vendor-model selection and provider evidence
 
@@ -336,7 +336,7 @@ Do not maintain a static model list in this playbook or the firm's policy. Captu
 
 ### 4.3 Detect Microsoft default-model migrations as model changes
 
-A Microsoft-driven default-model migration (for example, a tenant's default Copilot Studio model moving from one foundation model to a successor) is a **model change** for SR 26-2 (formerly SR 11-7) purposes and triggers re-validation.
+A Microsoft-driven default-model migration (for example, a tenant's default Copilot Studio model moving from one foundation model to a successor) is a **model change** under the firm's own model risk management policy and triggers re-validation; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 1. Subscribe the AI Governance Lead and Model Risk Manager to the **Microsoft 365 Message Center** and the **Power Platform release plan** ([https://learn.microsoft.com/en-us/power-platform/release-plan/](https://learn.microsoft.com/en-us/power-platform/release-plan/)).
 2. Configure Message Center email digest delivery; Message Center posts are the authoritative tenant-targeted notice for Copilot and Copilot Studio model changes.
@@ -403,8 +403,8 @@ The MRM Committee, on demand, can produce each of the following. The verificatio
 | Pitfall | Why it fails | What to do instead |
 |---|---|---|
 | **Treating Copilot Studio Analytics as the validation.** Pointing examiners at a dashboard and saying "monitoring is in place." | Analytics is operational telemetry — it is **the evidence**, not the validation. The validation is the MRM Committee's review and effective challenge using that evidence. | Produce the validation memo that **references** the Analytics export, authored by the independent validation function. |
-| **Calling third-party engagement "independent validation" without substantiating independence.** Engaging an external firm and inferring SR 26-2 (formerly SR 11-7) independence from the engagement alone. | SR 26-2 (formerly SR 11-7) independence is a **functional and organizational** test, not a contractual one. An internal second-line MRM team that is functionally separate from the model owner / developer satisfies independence. A third party that is not appropriately scoped or qualified does not. | Document the validator's reporting line, scope of work, qualifications, and absence of conflicts. Independence is the test; third-party is one way to demonstrate it, not the test itself. |
-| **Not capturing vendor-model changes as model changes.** Treating a Microsoft default-model migration as a routine platform update. | A foundation-model change alters the model under SR 26-2 (formerly SR 11-7) and triggers re-validation. Missing this is a recordkeeping and validation gap. | Operate the §4.2 lifecycle and activate the §4.3 migration runbook on every announced default-model migration. |
+| **Calling third-party engagement "independent validation" without substantiating independence.** Engaging an external firm and inferring validator independence from the engagement alone. | Independence under the firm's own model risk management policy is a **functional and organizational** test, not a contractual one. An internal second-line MRM team that is functionally separate from the model owner / developer satisfies independence. A third party that is not appropriately scoped or qualified does not. **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents. | Document the validator's reporting line, scope of work, qualifications, and absence of conflicts. Independence is the test; third-party is one way to demonstrate it, not the test itself. |
+| **Not capturing vendor-model changes as model changes.** Treating a Microsoft default-model migration as a routine platform update. | A foundation-model change alters the model and triggers re-validation under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents. Missing this is a recordkeeping and validation gap. | Operate the §4.2 lifecycle and activate the §4.3 migration runbook on every announced default-model migration. |
 | **Relying on M365 Audit Premium retention as 17a-4(f) WORM.** Storing validation memos in audit logs and assuming they meet broker-dealer recordkeeping. | M365 Audit Premium is **operational telemetry**, not WORM. It does not meet 17a-4(f) attestation requirements. | Retain validation memos under Purview retention with a locked Regulatory Record label, or in an approved 17a-4(f) vendor (Smarsh, Global Relay, Proofpoint, Mimecast). See [Control 1.9](../../../controls/pillar-1-security/1.9-data-retention-and-deletion-policies.md). |
 | **Treating DSPM for AI inventory as the model inventory.** Using DSPM for AI as the firm's authoritative Agent Card record. | DSPM for AI captures activity; it does not capture tier, owner-of-record, validation memo URI, or registered-principal designee. | Maintain the Agent Card SharePoint list as the authoritative inventory and reconcile against DSPM for AI monthly. |
 | **Confusing FINRA RN 25-07 with binding AI rules.** Citing Notice 25-07 as a regulatory requirement. | Notice 25-07 is RFC / contextual material, not binding AI guidance. | Cite the binding regulations (OCC Bulletin 2026-13 (formerly OCC 2011-12), SR 26-2 (formerly SR 11-7), FINRA 3110, FINRA 4511, SEC 17a-3 / 17a-4, SOX, GLBA, NYDFS 23 NYCRR 500) and reference Notice 25-07 only as contextual background. |

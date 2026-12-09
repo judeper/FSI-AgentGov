@@ -410,7 +410,7 @@ function Find-Agt225OwnerlessAgents {
 }
 ```
 
-Ownerless agents are a leading indicator of the orphan-account risk highlighted in OCC Bulletin 2013-29 (third-party risk management) and Fed SR 26-2 (formerly SR 11-7) (model-owner accountability). The helper does not auto-remediate; it flags for review by the **AI Governance Lead** (canonical role).
+Ownerless agents are a leading indicator of the orphan-account risk highlighted in OCC Bulletin 2013-29 (third-party risk management) and of a model-owner accountability gap under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. The helper does not auto-remediate; it flags for review by the **AI Governance Lead** (canonical role). OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 ### 4.3 New-Agt225OwnerlessRemediationPlan
 

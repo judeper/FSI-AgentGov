@@ -2345,8 +2345,8 @@ Each metric should appear on the council's quarterly scorecard with a sparkline 
 * SEC Rule 17a-4 — Records to be Preserved by Certain Exchange Members (especially 17a-4(b)(4) and 17a-4(f))
 * SOX §302 / §404 — Management certification and internal controls over financial reporting
 * GLBA Safeguards Rule (16 CFR Part 314) — administrative safeguards
-* OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) — Model Risk Management (where AI agents are model-bearing)
-* Federal Reserve SR 26-2 (formerly SR 11-7) — Guidance on Model Risk Management
+* OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)
+* The firm's own model risk management policy for AI agents; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents
 
 ### 19.4 Microsoft Learn references
 

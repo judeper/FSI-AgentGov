@@ -46,7 +46,7 @@ The operator running this playbook must hold one of the following Entra role ass
 | AI Governance Lead | Counter-signs the quarterly attestation packet in §13; reviews Pending Requests and Ownerless Agents governance cards on the documented cadence; signs the evidence pack in §10 | Standing assignment with quarterly recertification per Control 2.8 |
 | Compliance Officer | Counter-signs the quarterly attestation packet in §13 and signs Zone 3 governance template variances | Standing |
 | Information Security Officer | Reviews exception-rate threshold variances; reviews Researcher with Computer Use Zone 3 configurations | Standing |
-| Technology Risk Manager | Receives the §10 evidence pack and integrates it into the firm's technology-risk reporting per OCC Bulletin 2026-13 (formerly OCC 2011-12) | Standing |
+| Technology Risk Manager | Receives the §10 evidence pack and integrates it into the firm's technology-risk reporting under its own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents | Standing |
 | Change Management Lead | Reconciles Agent 365 approval timestamps with change tickets per Control 2.3 (verified in §3) | Standing |
 
 > **Least privilege.** No operator should hold **Entra Global Admin** persistently. Day-to-day verification work in §2–§9 is performed under **AI Administrator** with **Entra Global Reader** as the witness role. **Entra Global Admin** is reserved for tenant enrollment, licensing changes, and emergency remediation, and is operated under PIM with JIT activation.
@@ -1761,7 +1761,7 @@ When assembling a quarterly attestation for an examiner, present the 2.25 eviden
 - **AI Governance Lead** — primary signer, attests to operational accuracy.
 - **Compliance Officer** — counter-signer, attests to regulatory mapping accuracy.
 - **Information Security Officer** — counter-signer for any quarter containing a TRG-*-Critical finding.
-- **Technology Risk Manager** — receives the packet for inclusion in firm technology-risk reporting per OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12).
+- **Technology Risk Manager** — receives the packet for inclusion in firm technology-risk reporting under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 ### 13.4 Distribution
 

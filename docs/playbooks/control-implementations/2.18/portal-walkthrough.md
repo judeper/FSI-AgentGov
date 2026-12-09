@@ -18,7 +18,7 @@ This playbook is the operator-facing companion to [powershell-setup.md](powershe
 | Compliance-approved COI test scenarios documented | Compliance Officer | Written Supervisory Procedures (WSPs) under FINRA Rule 3110 |
 | Test data sets prepared (synthetic and/or sanitized real customer queries with PII removed) | AI Governance Lead + Compliance | See [verification-testing.md](verification-testing.md) for sanitization rules |
 | Baseline expected behaviors and pass thresholds documented | Compliance Officer | COI testing methodology memo |
-| Independent reviewer assigned (Zone 3 only) | Model Risk Manager | OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7) alignment |
+| Independent reviewer assigned (Zone 3 only) | Model Risk Manager | Alignment with the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | AI Administrator or equivalent role assignment for Copilot Studio configuration | Entra Global Admin | [Role Catalog](../../../reference/role-catalog.md) |
 | Purview Audit retention extended to ≥ 7 years for in-scope agents (Zone 3) | Purview Audit Admin | Audit retention policy |
 
