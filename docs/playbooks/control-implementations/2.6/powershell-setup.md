@@ -259,7 +259,7 @@ function Resolve-FsiMRMRowStatus {
 
 ### 2.2 — `Get-FsiAgentModelChangeFeed`
 
-Per **SR 26-2 §V (formerly SR 11-7 §V) (vendor-model governance)**, the firm must monitor and disposition vendor-driven changes to underlying models — including default-model migrations in Copilot Studio and model deprecations in Azure AI Foundry. This helper aggregates two signal sources into a disposition-ready feed.
+Under vendor-model governance in the firm's own model risk management policy, the firm must monitor and disposition vendor-driven changes to underlying models — including default-model migrations in Copilot Studio and model deprecations in Azure AI Foundry; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. This helper aggregates two signal sources into a disposition-ready feed. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 ```powershell
 function Get-FsiAgentModelChangeFeed {
@@ -602,7 +602,7 @@ $dispositionLog | Export-Csv -Path '.\sr26-2-vendor-model-disposition.csv' -NoTy
 
 ### 3.4 — Outcomes-analysis evidence index
 
-Outcomes analysis (SR 26-2 §V (formerly SR 11-7 §V)) requires that model output be compared against actual outcomes on an ongoing basis. This recipe indexes the evidence inputs the MRM analyst will join — it does not perform the analysis.
+Outcomes analysis under the firm's own model risk management policy should compare model output against actual outcomes on an ongoing basis; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. This recipe indexes the evidence inputs the MRM analyst will join — it does not perform the analysis.
 
 ```powershell
 $pkg = Export-FsiMRMEvidencePackage `

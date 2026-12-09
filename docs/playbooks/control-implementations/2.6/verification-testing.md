@@ -114,7 +114,7 @@ For **every agent classified Tier 1 or Tier 2** in §1.3, confirm the following 
 
 | Item | Expectation | Source |
 |---|---|---|
-| Classification (Tier 1 / 2 / 3 / Non-model) | Recorded with a written rationale ≥ 200 words referencing the OCC Bulletin 2026-13 (formerly OCC 2011-12) model definition | Model inventory record (Dataverse / SharePoint per [Portal Walkthrough §3](./portal-walkthrough.md)) |
+| Classification (Tier 1 / 2 / 3 / Non-model) | Recorded with a written rationale ≥ 200 words referencing the model definition in the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents | Model inventory record (Dataverse / SharePoint per [Portal Walkthrough §3](./portal-walkthrough.md)) |
 | Classifier identity | Named individual, role, employee ID | Inventory record |
 | Classifier independence statement | "The classifier is not the model owner / developer for this agent" or, where the same person plays both roles, an explicit second-line counter-signature | Inventory record + e-signature |
 | Classification date | UTC timestamp; not back-dated more than 5 business days from approval | Inventory record version history |
@@ -141,7 +141,7 @@ Required sections (verifier checks each is present and non-empty):
 
 ### 2.3 Evidence artifact 3 — Pre-deployment validation memo
 
-The validation memo is authored by **personnel functionally independent of the model owner / developer**, per SR 26-2 (formerly SR 11-7) § V. Internal second-line MRM staff satisfy the independence test; external assessment is one way to demonstrate independence (often used for Tier 1) but is not required and is not equivalent.
+The validation memo is authored by **personnel functionally independent of the model owner / developer**, under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. Internal second-line MRM staff satisfy the independence test; external assessment is one way to demonstrate independence (often used for Tier 1) but is not required and is not equivalent. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 | Section | Expectation |
 |---|---|
@@ -235,7 +235,7 @@ Use the [Copilot Studio Monitor overview](https://learn.microsoft.com/en-us/micr
 
 ### 4.1 Risk-commensurate cadence — not fixed annual
 
-SR 26-2 (formerly SR 11-7) § V requires outcomes analysis at a frequency commensurate with **risk, model complexity, and change activity** — not on a fixed annual basis. The firm's model risk policy must define how cadence is set per agent. The verifier confirms the cadence is documented and being followed; the verifier does **not** opine on whether the cadence is correct.
+The firm's own model risk management policy should set outcomes analysis at a frequency commensurate with **risk, model complexity, and change activity** — not on a fixed annual basis; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. The firm's model risk policy must define how cadence is set per agent. The verifier confirms the cadence is documented and being followed; the verifier does **not** opine on whether the cadence is correct.
 
 | Driver | Effect on cadence |
 |---|---|
@@ -291,7 +291,7 @@ Each Foundry evaluator run produces a record retained alongside the validation m
 
 ## §5 Vendor-Model Governance Test (VENDOR namespace, SR 26-2 (formerly SR 11-7) § V)
 
-**Criterion mapping:** Control 2.6 Verification Criterion 7. SR 26-2 (formerly SR 11-7) § V requires vendor-supplied models be validated with the same rigour as internally-developed models.
+**Criterion mapping:** Control 2.6 Verification Criterion 7. Under the firm's own model risk management policy, vendor-supplied models should be validated with the same rigour as internally-developed models; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 ### 5.1 Vendor-event watchlist
 
@@ -340,7 +340,7 @@ For each vendor event affecting an in-scope agent, the firm produces a **vendor-
 
 ## §6 Effective-Challenge Test (CHALLENGE namespace)
 
-**Criterion mapping:** Control 2.6 Verification Criterion 5; SR 26-2 (formerly SR 11-7) § III ("effective challenge").
+**Criterion mapping:** Control 2.6 Verification Criterion 5; effective challenge under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 > **Effective challenge is the cornerstone of SR 26-2 (formerly SR 11-7).** Microsoft tooling cannot perform it. This test confirms that the firm's MRM Committee minutes evidence challenge questions raised by personnel **not involved in model development** for each in-scope Tier 1 agent, and that those questions were dispositioned.
 

@@ -225,7 +225,7 @@ The M365 admin center is the **tenant-scoped** control surface for Microsoft 365
 5. Click **Save**. Record the change in the feature catalog with Risk rating `High`.
 
 !!! danger "Code Interpreter Is an MRM Trigger"
-    Enabling code interpreter on any agent that participates in decisioning, supervision, or financial reporting is a **material model change** under Fed SR 26-2 (formerly SR 11-7) §V. Open the Control 2.6 MRM re-validation ticket **before** the toggle flip, not after. Attach the MRM validation report to the change record in §6 before closing the change.
+    Enabling code interpreter on any agent that participates in decisioning, supervision, or financial reporting should be treated as a **material model change** under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. Open the Control 2.6 MRM re-validation ticket **before** the toggle flip, not after. Attach the MRM validation report to the change record in §6 before closing the change.
 
 ### 1.5 Configure image generation
 
@@ -761,7 +761,7 @@ The Microsoft Agent Framework exposes feature flags via the `agent.yaml` manifes
     - **Background triggers** — agent can start a run without a user message
     - **Tool chaining depth** — how many tools can be chained in one turn (relates to Control 2.17)
     - **External model routing** — agent can route parts of a turn to a non-default model
-3. For Z2/Z3: **Autonomous task execution Off** and **Background triggers Off** unless an MRM-approved exception exists. These flags convert an interactive agent into an **autonomous agent**, which has materially different regulatory implications under Fed SR 26-2 (formerly SR 11-7) and OCC 2013-29.
+3. For Z2/Z3: **Autonomous task execution Off** and **Background triggers Off** unless an MRM-approved exception exists. These flags convert an interactive agent into an **autonomous agent**, which has materially different regulatory implications under the firm's own model risk management policy and OCC 2013-29; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 4. Record every flag state in the feature catalog (one row per flag) with Risk rating `High` when On.
 
 *Screenshot anchor: `docs/images/2.24/EXPECTED.md#7-3-agent-framework-flags` — Environment Features pane with Agent Framework flags section and recommended off state for autonomous triggers.*

@@ -215,7 +215,7 @@ Use the Microsoft Graph **Service Communications API** to pull Message Center me
 ### Zone 2 → Zone 3 Checklist
 
 - [ ] All Zone 1 → Zone 2 requirements
-- [ ] Risk assessment completed (model risk per OCC Bulletin 2026-13 (formerly OCC 2011-12) if applicable)
+- [ ] Risk assessment completed, including model risk under the firm's own model risk management policy where applicable; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents
 - [ ] Full security assessment by Entra Security Admin
 - [ ] Compliance review (FINRA, SOX, GLBA scope confirmed)
 - [ ] Performance and load testing completed

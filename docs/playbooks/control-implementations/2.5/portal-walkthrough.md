@@ -54,7 +54,7 @@ This section sets the boundary of what this walkthrough covers, distinguishes Co
     - **Plane 5** — Post-deployment **Copilot Studio Monitor (formerly Analytics)** telemetry with re-validation triggers
 - **Microsoft 365 Agents Toolkit (ATK)** local sideload and manifest validation for declarative agents
 - **Power Platform Solution Checker** as a static-analysis promotion gate
-- **Power Platform Pipelines / Managed Environments** stage approvals and Fed SR 26-2 (formerly SR 11-7) segregation-of-duties enforcement
+- **Power Platform Pipelines / Managed Environments** stage approvals and segregation-of-duties enforcement under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents
 - **Validation Evidence Pack** assembly with SHA-256 hashing, naming conventions, and zone-specific retention
 - **Three-signature attestation workflow** (Developer / Independent Validator / Compliance Officer)
 - **Material-change re-validation triggers** (model swap, prompt-orchestration change, knowledge-source change, action/plugin change)
@@ -183,7 +183,7 @@ These are the gates that **must close before any of Planes 1–4 is run** for a 
 
 | Gate | Purpose | Owner | Fail-closed action |
 |---|---|---|---|
-| **PRE-01** | Role separation enforced (developer ≠ validator ≠ approver) — **Fed SR 26-2 (formerly SR 11-7) critical** | AI Governance Lead | Block the validator account from acting until separation is restored |
+| **PRE-01** | Role separation enforced (developer ≠ validator ≠ approver) — **critical under the firm's own model risk management policy**; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents | AI Governance Lead | Block the validator account from acting until separation is restored |
 | **PRE-02** | Licensing posture confirmed (Copilot Studio capacity, Foundry hub, Pipelines, Managed Environments, Purview Audit Premium) | Power Platform Admin | Block evaluation start until license is provisioned and verified |
 | **PRE-03** | Environment isolation (separate Dev / Test / Prod Power Platform environments with distinct DLP scoping) | Environment Admin | Block promotion until isolation is restored and DLP diff is documented |
 | **PRE-04** | Test data governance approved (no raw production PII / MNPI / customer data in Dev/Test without Purview-approved minimization) | Compliance Officer + Purview Records Manager | Block dataset upload to Plane 3 / Plane 4 until minimization is signed off |
@@ -193,7 +193,7 @@ These are the gates that **must close before any of Planes 1–4 is run** for a 
 
 ### 2.2 PRE-01 — Role separation (SR 26-2 segregation of duties)
 
-This gate is fail-closed and non-negotiable for Zone 3. It is the most frequent Fed SR 26-2 (formerly SR 11-7) examiner finding when AI testing programs are built without governance discipline.
+This gate is fail-closed and non-negotiable for Zone 3. It is the most frequent segregation-of-duties examiner finding when AI testing programs are built without governance discipline; segregation of duties rests on the firm's own model risk management policy, and OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 **Pass criterion.** Three distinct human identities (or scoped service principals where automation requires it) hold the **Developer**, **Independent Validator**, and **Compliance Approver** roles for the agent under test. The same identity may not hold two of these three roles for the same agent version.
 
@@ -304,7 +304,7 @@ Every Zone 3 promotion to production requires **three distinct signatures** capt
 | Signature | Signer role | What they attest to |
 |---|---|---|
 | **Signature 1 — Developer** | Copilot Studio Agent Author | "I have run all developer tests, remediated all defects classified Critical or High, and the version-pinned test set in PRE-06 reflects the agent's intended behavior." |
-| **Signature 2 — Independent Validator** | Model Risk Manager | "I have independently run Plane 3 and Plane 4, the Evidence Pack accurately reflects the results, the agent meets the firm-defined Zone 3 thresholds, and I have applied effective challenge per Fed SR 26-2 (formerly SR 11-7)." |
+| **Signature 2 — Independent Validator** | Model Risk Manager | "I have independently run Plane 3 and Plane 4, the Evidence Pack accurately reflects the results, the agent meets the firm-defined Zone 3 thresholds, and I have applied effective challenge under the firm's own model risk management policy." **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents. |
 | **Signature 3 — Compliance Approver** | Compliance Officer | "I have reviewed the evidence pack, confirmed regulatory evidence captured, and approve promotion subject to the post-deployment monitoring cadence in §8." |
 
 Where the agent participates in AI-generated customer or broker-dealer communications under FINRA Rule 3110, a **fourth** signature is required from the **Designated Supervisor / Registered Principal**.
@@ -455,7 +455,7 @@ Schedule via the Pipelines stage's pre-deployment check or via PowerShell automa
 
 ## §6. Plane 3 — Azure AI Foundry Evaluation (quality + safety evaluators)
 
-This is the **load-bearing** independent-validation surface for Zone 2 and Zone 3 agents in Commercial cloud. It produces reproducible quantitative scores against documented evaluator families and is the surface most useful to Compliance and Model Risk for Fed SR 26-2 (formerly SR 11-7) / OCC Bulletin 2026-13 (formerly OCC 2011-12) evidence.
+This is the **load-bearing** independent-validation surface for Zone 2 and Zone 3 agents in Commercial cloud. It produces reproducible quantitative scores against documented evaluator families and is the surface most useful to Compliance and Model Risk for evidence under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 ### 6.1 Project setup and dataset upload
 
@@ -762,7 +762,7 @@ To grant read-only analytics access:
     The Analytics Viewer role **can only be assigned to individual users**. Microsoft Entra security groups, distribution lists, and Microsoft 365 groups are **not supported** as assignment targets. Maintain a named-individual attestation list (suggested location: the Validation Evidence Pack, §11) and review it at the quarterly governance cycle. This list supports examiner traceability of who held read-only Analytics access during any given supervisory period.
 
 !!! note "FSI mapping"
-    Use of Analytics Viewer (read-only) versus Co-owner (read-write) for reviewers helps meet the Fed SR 26-2 (formerly SR 11-7) effective-challenge expectation that independent validators do not also hold operational change rights on the model under review. Document the role split in the Validation Evidence Pack (§11) and in the role matrix at §3.
+    Use of Analytics Viewer (read-only) versus Co-owner (read-write) for reviewers helps meet the effective-challenge expectation in the firm's own model risk management policy that independent validators do not also hold operational change rights on the model under review; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. Document the role split in the Validation Evidence Pack (§11) and in the role matrix at §3.
 
 **Inline references for §8.7:**
 
@@ -882,7 +882,7 @@ This section covers the **deployment-side gates**: static analysis (Solution Che
 4. **Deployment stages** tab → confirm three stages: **Dev → Test**, **Test → Prod** (or four if Zone 3 includes a separate **UAT** stage).
 5. For each stage, click **Edit** → configure:
     - **Source environment** and **Target environment** (all target environments in a pipeline must be enabled as **Managed Environments**; per Microsoft Learn, starting in October 2026 the Power Platform admin deployment page notifies administrators when pipelines deploy to unmanaged target environments, providing a 30-day window — plus one optional 30-day extension — to approve enabling Managed Environments before future deployments to that unmanaged target are blocked)
-    - **Approvers** (the Fed SR 26-2 (formerly SR 11-7) segregation applies here — see PRE-01; configure delegated deployment / stage approval via **Deployment stage run** triggers in Power Automate or Azure DevOps)
+    - **Approvers** (segregation of duties under the firm's own model risk management policy applies here, as OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents — see PRE-01; configure delegated deployment / stage approval via **Deployment stage run** triggers in Power Automate or Azure DevOps)
     - **Pre-deployment checks** (Solution Checker re-run, Managed Environment policy eval, DLP impact preview)
     - **Post-deployment validation** (optional; can wire to Plane 2 batch trigger via `pac copilot-studio run-maker-evaluation-test-set` or the Copilot Studio Maker Evaluation connector)
 
@@ -1063,7 +1063,7 @@ Each of the events below is a **mandatory re-validation event**. The minimum re-
 
 | Trigger | Minimum re-run | Rationale |
 |---|---|---|
-| **Foundation-model swap** (e.g., GPT-4o ↔ GPT-4.1; Anthropic Claude variant change) | Plane 2 + Plane 3 (full evaluator panel) + Plane 4 | Model behavior, safety, latency, and groundedness can shift materially across models; Fed SR 26-2 (formerly SR 11-7) / OCC Bulletin 2026-13 (formerly OCC 2011-12) model-change expectation |
+| **Foundation-model swap** (e.g., GPT-4o ↔ GPT-4.1; Anthropic Claude variant change) | Plane 2 + Plane 3 (full evaluator panel) + Plane 4 | Model behavior, safety, latency, and groundedness can shift materially across models; model-change expectation under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | **Provider change** (e.g., switch from Azure OpenAI to a third-party provider for any path) | Plane 2 + Plane 3 + Plane 4 | New subprocessor implications, new safety stance, new data path |
 | **Prompt-orchestration change** (system prompt, instructions, persona, tool-use policy) | Plane 2 + Plane 3 (Groundedness, Relevance, Indirect Attack at minimum) | Orchestration changes can silently change refusal behavior, scope adherence, and grounding fidelity |
 | **Knowledge-source change** (new SharePoint site, new RAG index, new connector, removal of an existing source) | Plane 2 + Plane 3 (Groundedness, Indirect Attack) + Plane 4 (XPIA orchestrator) | New grounding can introduce indirect-attack vectors; removed grounding can cause silent quality regression |
@@ -1175,14 +1175,14 @@ Use this as the operator's pre-promotion self-check and as the examiner walk-thr
 | # | Anti-pattern | Harm | Corrective action |
 |---|---|---|---|
 | AP-01 | Treating the Copilot Studio Test Pane as Stage 2 / independent-validation evidence | Fed SR 26-2 (formerly SR 11-7) finding; promotion on developer-grade testing; examiner red flag | Require Plane 3 + Plane 4 evidence and Independent Validation Memo for Zone 3; Test Pane is developer-only |
-| AP-02 | Same identity acting as developer and validator | Fed SR 26-2 (formerly SR 11-7) segregation-of-duties violation; effective-challenge cannot be evidenced | Enforce PRE-01 with Pipelines approver rosters disjoint from solution authors; freeze pipeline if overlap detected |
+| AP-02 | Same identity acting as developer and validator | Segregation-of-duties violation under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents; effective-challenge cannot be evidenced | Enforce PRE-01 with Pipelines approver rosters disjoint from solution authors; freeze pipeline if overlap detected |
 | AP-03 | Testing in the production environment because "Test environment doesn't have the data" | Production-side test artifacts contaminate real telemetry; PRE-04 violation | Stand up Test environment with synthetic data per PRE-04; never test in Prod |
 | AP-04 | No holdout set — validator evaluates on the same dataset the developer tuned against | Optimistic bias; effective-challenge ineffective | Validator maintains a holdout test set never seen by the developer; rotate quarterly |
 | AP-05 | Single-shot scoring — one Foundry run, no statistical aggregation, no confidence interval | Low-power evaluation; false-pass risk | Run sufficient row counts; document confidence-interval method in PRE-06 |
 | AP-06 | Skipping risk and safety evaluators because "we tested for accuracy" | Safety regressions undetected; FINRA RN 24-09 + Rule 3110 expectation unmet | Mandate full evaluator panel per zone; do not promote on quality-only evaluation |
 | AP-07 | Skipping PyRIT because "Foundry already covers safety" | Adversarial-resilience evidence absent; Fed SR 26-2 (formerly SR 11-7) effective-challenge incomplete | PyRIT and Foundry are complementary; both required for Zone 3 |
 | AP-08 | Not version-pinning the test set | Regression suite drifts silently; baselines incomparable | Enforce PRE-06 with Git tags matching agent solution version |
-| AP-09 | No regression baseline captured before changing the model | Champion / challenger comparison impossible; Fed SR 26-2 (formerly SR 11-7) model-change expectation unmet | PRE-05 captures baseline before any material change |
+| AP-09 | No regression baseline captured before changing the model | Champion / challenger comparison impossible; model-change expectation under the firm's own model risk management policy unmet; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents | PRE-05 captures baseline before any material change |
 | AP-10 | Solution Checker findings dismissed wholesale via "exception" with no register | Security/quality drift normalized; audit finding | Maintain exception register with ≤ 90-day expiry per High exception |
 | AP-11 | Pipelines stage approval auto-approved by service account with no human review | Approval audit is hollow; Fed SR 26-2 (formerly SR 11-7) finding | Approvers must be named human identities for Test → Prod; service accounts banned from approver rosters |
 | AP-12 | Compliance Officer sign-off captured as a Teams chat message (not durable, not hashed) | Books-and-records evidence not retained per FINRA 4511 / SEC 17a-4 | Sign-off must be in the durable attestation document hashed in the manifest |
@@ -1196,7 +1196,7 @@ Use this as the operator's pre-promotion self-check and as the examiner walk-thr
 | AP-20 | Re-using the same PyRIT seed across runs so adversarial coverage stops growing | Coverage plateau; new attack families undetected | Rotate seeds and orchestrator combinations; cadence in §7.7 |
 | AP-21 | Approving release on a single evaluator passing (e.g., Groundedness only) | Multi-dimensional risk obscured | Require full evaluator panel at zone-appropriate thresholds; document exception path |
 | AP-22 | Treating Foundry default scores as universal pass marks | Threshold ownership unclear; firm-specific risk appetite ignored | Firm-set thresholds in PRE-06; review quarterly |
-| AP-23 | Skipping re-validation after a model, connector, prompt, or knowledge-source change | Fed SR 26-2 (formerly SR 11-7) / OCC Bulletin 2026-13 (formerly OCC 2011-12) model-change expectation unmet | Material-change triggers in §12.1 enforced; gate Pipelines on re-validation evidence |
+| AP-23 | Skipping re-validation after a model, connector, prompt, or knowledge-source change | Model-change expectation under the firm's own model risk management policy unmet; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents | Material-change triggers in §12.1 enforced; gate Pipelines on re-validation evidence |
 | AP-24 | Never refreshing the test set from production learnings | Test set diverges from real user behavior; regression suite ages out of relevance | Mine production conversations into test rows per §5.2 (with PRE-04 anonymization); rotate quarterly |
 | AP-25 | Writing regulatory statements as guarantees ("ensures FINRA compliance") | Overclaims liability; framework-policy violation | Use hedged language: "supports compliance with," "helps meet," "required for" |
 ### 13.3 Companion playbook hand-offs
@@ -1227,8 +1227,8 @@ Use this as the operator's pre-promotion self-check and as the examiner walk-thr
 - SEC Rule 17a-4 — Records preservation
 - SOX Sections 302 / 404 — Internal control over financial reporting
 - GLBA 501(b) — Safeguards Rule
-- OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) — Supervisory guidance on model risk management
-- Federal Reserve SR 26-2 (formerly SR 11-7) — Guidance on model risk management
+- OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)
+- The firm's own model risk management policy for AI agents; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents
 - NIST AI RMF 1.0 + Generative AI Profile — testing, measurement, and ongoing monitoring
 - CFTC Staff Advisory 24-17 — Use of AI by CFTC-registered entities
 

@@ -249,7 +249,7 @@ Per the October 2022 SEC amendments (compliance date May 3, 2023), broker-dealer
 |---|---|---|---|---|
 | `FSI-Agent-RegRecord-7Year` | 7 years | Delete items automatically | Regulatory record | SEC 17a-4 (6-year + buffer) |
 | `FSI-Agent-CFTC-5Year` | 5 years | Delete items automatically | Regulatory record | CFTC 1.31 — derivatives records |
-| `FSI-Agent-ModelRisk-6Year` | 6 years | Delete items automatically | Record | OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7) — model documentation |
+| `FSI-Agent-ModelRisk-6Year` | 6 years | Delete items automatically | Record | Model documentation under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | `FSI-Agent-Permanent` | Indefinite | No action | Regulatory record | Board approvals, critical governance |
 
 3. Mark as **Regulatory record** where indicated — this designation prevents label removal and deletion by any user, including administrators

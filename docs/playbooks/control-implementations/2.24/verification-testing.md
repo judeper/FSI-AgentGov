@@ -854,7 +854,7 @@ Describe "AGT224-ZONE" -Tag 'AGT224','ZONE' {
 **Forward flow** = enablement of a feature, capability, MCP connector, or flag.
 **Reverse flow** = disablement, withdrawal, expiration, or CVE-driven retraction.
 
-The control doc explicitly requires both, because regulators (especially OCC under Fed SR 26-2 (formerly SR 11-7)) treat the *removal* of a model capability as a model change in its own right.
+The control doc explicitly requires both: under the firm's own model risk management policy, the *removal* of a model capability is treated as a model change in its own right; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 **Pester suite.**
 
@@ -1307,8 +1307,8 @@ Trend charts of each metric across rolling four quarters are included in the qua
 
 ### 9.5 External regulatory references
 
-- Federal Reserve SR Letter 11-7 — Guidance on Model Risk Management.
-- OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) — Supervisory Guidance on Model Risk Management.
+- OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope).
+- The firm's own model risk management policy for AI agents; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 - FFIEC IT Examination Handbook — Management, Information Security, and IT Risk Management booklets.
 - FINRA Rule 3110 (Supervision); Rule 4511 (Books and Records); Regulatory Notice 25-07 (workplace modernization RFC, contextual reference only).
 - SEC Rule 17a-3 / 17a-4; SEC Regulation SCI §§242.1001, 242.1003 (SCI entities).

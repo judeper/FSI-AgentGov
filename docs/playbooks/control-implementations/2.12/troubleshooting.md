@@ -1570,7 +1570,7 @@ Do not omit. Do not describe reconstructed artifacts as if they were primary. Ex
 - SEC Rule 17a-3 / 17a-4 under the Exchange Act — Books and records
 - Sarbanes-Oxley Act § 302 and § 404
 - OCC Bulletin 2021-40 — Model Risk Management Guidance (as applicable)
-- Federal Reserve SR 26-2 (formerly SR 11-7) — Guidance on Model Risk Management
+- OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)
 - NYDFS 23 NYCRR 500 — Cybersecurity Requirements
 - CFTC Rule 23.602 — Supervision; NFA Compliance Rule 2-9
 

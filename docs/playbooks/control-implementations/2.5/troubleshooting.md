@@ -40,7 +40,7 @@ Severity is the first decision. It governs response time, escalation depth, comm
 | **SEV-3** | Defect or process gap affecting a Zone-2 (team) agent, or a recoverable evaluator/quota incident with no governance breach. | Foundry quota exhaustion mid-run; transient grader timeouts; analytics dashboard data lag; a single failed verification criterion in a Zone-2 pilot. | Triage within next business day. Document remediation plan. | Agent Owner, AI Governance Lead (informed). |
 | **SEV-4** | Cosmetic, documentation, or single-developer issue with no governance, regulatory, or production impact. | Test Pane authentication hiccup affecting one developer; manifest validation warnings in M365 Agents Toolkit; mis-labeled evaluator in a non-prod report. | Standard ticket queue. | Agent author, team lead. |
 
-**Re-classification rule.** Severity may only move *up* without additional approval; downgrades require AI Governance Lead and Compliance Officer concurrence and a written rationale appended to the incident record. This supports Fed SR 26-2 (formerly SR 11-7) expectations that model-risk findings cannot be silently de-escalated.
+**Re-classification rule.** Severity may only move *up* without additional approval; downgrades require AI Governance Lead and Compliance Officer concurrence and a written rationale appended to the incident record. This supports the expectation in the firm's own model risk management policy that model-risk findings cannot be silently de-escalated; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 ### §1.2 — Reportability Decision Tree
 
@@ -100,7 +100,7 @@ Before paging an executive or convening a war-room, the on-call AI Governance Le
 5. Customer-facing or supervised-communication impact preliminarily assessed.
 6. Last-known-good validation evidence located (E-04).
 
-Skipping this checklist is the most common reason post-incident reviews find that "the firm reacted before it understood" — a finding that itself becomes an Fed SR 26-2 (formerly SR 11-7) governance deficiency.
+Skipping this checklist is the most common reason post-incident reviews find that "the firm reacted before it understood" — a finding that itself becomes a governance deficiency under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 ### §1.6 — Communication Ladder
 
@@ -270,7 +270,7 @@ Each pillar follows the same shape: **Symptom → Likely Root Causes → Diagnos
 - Campaign was run by an identity lacking permission to write results to the configured storage account.
 
 **Diagnostic steps:**
-1. Pin and record exact versions: `pyrit`, scorer plugins, judge model, target agent version. This is required for reproducibility (an Fed SR 26-2 (formerly SR 11-7) expectation).
+1. Pin and record exact versions: `pyrit`, scorer plugins, judge model, target agent version. This is required for reproducibility (an expectation under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents).
 2. Inspect orchestrator logs for the exact failure stage (seed → attack → scoring → write).
 3. Re-run a 5-prompt smoke campaign against a non-prod replica of the agent.
 4. Confirm storage account RBAC.
@@ -375,7 +375,7 @@ These runbooks are deliberately written in narrative form. Each represents a cla
 
 This pattern — holdout leakage — is one of the most common and most damaging defects in AI validation. It is the reason Fed SR 26-2 (formerly SR 11-7) emphasizes *independent* validation: a developer who creates the test set and the training data is structurally biased toward leakage even when acting in good faith. It is also why FINRA RN 24-09 / Rule 3110 expects firms to demonstrate not just that they tested an AI tool but that the tests were *meaningful* tests.
 
-**Severity classification.** SEV-1. The integrity of validation evidence is in doubt for a deployed Zone-3 agent. This is true even if the agent's actual production behavior has been acceptable, because the evidence on which the deployment decision rested is now unreliable. Re-classifying downward without re-validation would itself be an Fed SR 26-2 (formerly SR 11-7) finding.
+**Severity classification.** SEV-1. The integrity of validation evidence is in doubt for a deployed Zone-3 agent. This is true even if the agent's actual production behavior has been acceptable, because the evidence on which the deployment decision rested is now unreliable. Re-classifying downward without re-validation would itself be a finding under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 **Immediate actions (T+0 to T+1h).**
 1. Page Model Risk Manager, Compliance Officer, AI Governance Lead, Agent Owner. Open incident channel.
@@ -553,7 +553,7 @@ Drift breaches are the most-anticipated and least-prepared-for incident class in
 
 **Scenario.** The firm's platform team migrates a Zone-3 Copilot Studio agent from one underlying model to a successor model that Microsoft has positioned as a drop-in upgrade. The migration is treated as a configuration change. Within ten days, two business units report degraded behavior: more verbose responses, occasional refusals on previously-handled queries, and one near-miss where the agent provided generic guidance where the prior model would have escalated to a human. No formal A/B challenger evaluation was run; the prior model is no longer easy to revert to because the platform team has decommissioned the prior deployment.
 
-Model swap is the single most under-appreciated change-management category in M365 AI agent governance. From a pure-config perspective it is one click. From an Fed SR 26-2 (formerly SR 11-7) perspective it is a re-validation trigger and arguably a re-approval trigger, because the model is the most material component of the agent.
+Model swap is the single most under-appreciated change-management category in M365 AI agent governance. From a pure-config perspective it is one click. From the perspective of the firm's own model risk management policy, it is a re-validation trigger and arguably a re-approval trigger, because the model is the most material component of the agent; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 **Severity classification.** SEV-1 if the swap targeted Production / Zone-3 and re-validation was not performed (this scenario). SEV-2 if the swap targeted Zone-2 or if a partial re-validation was performed but did not meet the firm's full threshold.
 
@@ -577,7 +577,7 @@ Model swap is the single most under-appreciated change-management category in M3
 
 **Recovery.** Complete the proper re-validation of the new model. If it passes, deploy with enhanced monitoring and an updated evidence pack. If it fails, retain the rollback (or substitute another model that does pass).
 
-**Lessons learned.** The vendor's framing of a model upgrade is the vendor's framing. The firm's framing must be governed by Fed SR 26-2 (formerly SR 11-7) and the firm's own MRM policy. Conflating those framings — letting the vendor's "drop-in" language lower the firm's bar — is the recurring mistake.
+**Lessons learned.** The vendor's framing of a model upgrade is the vendor's framing. The firm's framing must be governed by the firm's own MRM policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. Conflating those framings — letting the vendor's "drop-in" language lower the firm's bar — is the recurring mistake.
 
 **Regulatory reporting decision tree.** Q3 (supervisory) is typically Yes. Q4 (model risk) is Yes by definition. Q1 depends on whether the regression produced customer-facing harm. Q7 elevates urgency if any examination touches model-risk practices.
 
@@ -587,7 +587,7 @@ Model swap is the single most under-appreciated change-management category in M3
 
 **Scenario.** During an examination, the firm runs an integrity check across its evidence repository for Control 2.5 packs covering the prior eighteen months. Three packs return hash mismatches relative to the hashes recorded at sign-off. One pack contains a signed PDF whose signature no longer validates. None of the affected agents have been retired; all are live in Production.
 
-Evidence integrity is the bedrock of every regulatory framework that touches the firm — SEC 17a-4(b)(4) for records, Fed SR 26-2 (formerly SR 11-7) for model documentation, SOX 404 for ICFR. An evidence pack whose contents do not match the recorded hash, or whose digital signature no longer validates, is *as if it did not exist* from a regulator's perspective. The firm cannot prove what was approved.
+Evidence integrity is the bedrock of every regulatory framework that touches the firm — SEC 17a-4(b)(4) for records and SOX 404 for ICFR — and of the firm's own model risk management policy for model documentation; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. An evidence pack whose contents do not match the recorded hash, or whose digital signature no longer validates, is *as if it did not exist* from a regulator's perspective. The firm cannot prove what was approved.
 
 **Severity classification.** SEV-1 by default. The presumption is that integrity is broken until the firm can demonstrate either (a) a benign cause (e.g., re-encoding by a storage-tier migration that preserved logical content) or (b) a malicious or negligent cause requiring investigation.
 

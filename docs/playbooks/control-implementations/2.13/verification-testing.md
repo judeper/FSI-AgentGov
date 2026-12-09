@@ -202,9 +202,9 @@ Before executing test cases, confirm the following pre-gates are met:
 
 | Field | Detail |
 |---|---|
-| **Objective** | Verify that agents classified as models have model risk documentation per OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7) |
+| **Objective** | Verify that agents classified as models have model risk documentation under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | **Zone Applicability** | Zone 3 (agents classified as models) |
-| **Preconditions** | Agent classified as a model per OCC Bulletin 2026-13 (formerly OCC 2011-12) definition |
+| **Preconditions** | Agent classified as a model under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | **Steps** | 1. Review the model inventory (per [Control 3.1](../../../controls/pillar-3-reporting/3.1-agent-inventory-and-metadata-management.md)) for agents classified as models<br>2. For each model-classified agent, verify the following documentation exists in the governance library:<br>   - Model development documentation (purpose, methodology, assumptions)<br>   - Validation evidence (initial validation and most recent periodic review)<br>   - Ongoing monitoring reports (performance metrics, drift analysis)<br>   - Change documentation (configuration changes with approvals)<br>3. Verify the `FSI-Agent-ModelRisk-6Year` retention label is applied to all model documentation<br>4. Verify a named Model Risk Manager is assigned |
 | **Expected Result** | Complete model risk documentation exists for each model-classified agent |
 | **Pass Criteria** | All four documentation categories present, correct retention label applied, owner assigned |
