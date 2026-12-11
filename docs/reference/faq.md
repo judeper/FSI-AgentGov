@@ -554,7 +554,7 @@ A: Depends on regulation:
 - **SEC 17a-3/4:** 3–6 years (3 years for communications, 6 years for financial records), first 2 years readily accessible
 - **SOX 404:** 7 years minimum
 - **GLBA:** 5-7 years
-- **OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7):** Per model (typically 3+ years)
+- **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)**: per model under the firm's own model risk management policy (typically 3+ years)
 
 See [Regulatory Mappings](../framework/regulatory-framework.md) for your regulations.
 

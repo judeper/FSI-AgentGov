@@ -62,7 +62,7 @@ Requires firms to maintain records of all agent activities and communications.
 | **Communications** (agent logs, chat, email) | 3 years | SEC 17a-4(b)(4) | First 2 years easily accessible place |
 | **Accounting/Financial Records** | 6 years | SEC 17a-4(a) | First 2 years easily accessible place |
 | **Customer Account Records** | 6 years after account close | SEC 17a-4(c) | First 2 years easily accessible place |
-| **Agent Governance Records** (approvals, validations, incidents, bias testing) | 6 years | SEC 17a-4(a) / SR 26-2 (formerly SR 11-7) | First 2 years easily accessible place |
+| **Agent Governance Records** (approvals, validations, incidents, bias testing) | 6 years | SEC 17a-4(a) / the firm's own model risk management policy (OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents) | First 2 years easily accessible place |
 | **Derivatives/Commodities Records** (CFTC-registered entities) | 5 years minimum | CFTC Rule 1.31 | First 2 years readily accessible |
 | **FINRA-Specific Records** (no SEC period applies) | 6 years | FINRA 4511(b) | First 2 years easily accessible place |
 | **AI Marketing Substantiation** (investment advisers) | 7 years | FINRA 4511 / Control 2.21 | First 2 years easily accessible place |
@@ -131,7 +131,7 @@ Requires written policies and procedures for supervision of agents and AI techno
 | [2.12](../controls/pillar-2-management/2.12-supervision-and-oversight-finra-rule-3110.md) | Supervision and Oversight | Define supervisory procedures |
 | [2.3](../controls/pillar-2-management/2.3-change-management-and-release-planning.md) | Change Management | Change control and approval |
 | [2.5](../controls/pillar-2-management/2.5-testing-validation-and-quality-assurance.md) | Testing and Validation | QA before production |
-| [2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) | Model Risk Management | OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) / Fed SR 26-2 (formerly SR 11-7) alignment |
+| [2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) | Model Risk Management | Alignment with the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents |
 | [2.11](../controls/pillar-2-management/2.11-bias-testing-and-fairness-assessment.md) | Bias Testing | Fairness assessment |
 | [2.15](../controls/pillar-2-management/2.15-environment-routing.md) | Environment Routing | Enforce routing rules based on role/group membership for supervision |
 | [2.17](../controls/pillar-2-management/2.17-multi-agent-orchestration-limits.md) | Multi-Agent Orchestration Limits | Supervise agent interactions |
@@ -271,7 +271,7 @@ See: [FINRA Regulatory Notice 15-09](https://www.finra.org/rules-guidance/notice
 | [1.27](../controls/pillar-1-security/1.27-ai-agent-content-moderation-enforcement.md) | Content Moderation | Filter harmful outputs per supervisory obligations |
 | [1.28](../controls/pillar-1-security/1.28-policy-based-agent-publishing-restrictions.md) | Publishing Restrictions | Approval and review before customer-facing agent deployment |
 | [2.5](../controls/pillar-2-management/2.5-testing-validation-and-quality-assurance.md) | Testing and Validation | Agent accuracy and reliability testing |
-| [2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) | Model Risk Management | Formal framework per SR 26-2 (formerly SR 11-7) |
+| [2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) | Model Risk Management | Formal framework under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents |
 | [2.11](../controls/pillar-2-management/2.11-bias-testing-and-fairness-assessment.md) | Bias Testing | Fairness assessment per SR 26-2 (formerly SR 11-7) |
 | [2.12](../controls/pillar-2-management/2.12-supervision-and-oversight-finra-rule-3110.md) | Supervision | Written supervisory procedures |
 | [2.18](../controls/pillar-2-management/2.18-automated-conflict-of-interest-testing.md) | Conflict of Interest Testing | Test for recommendation biases |
@@ -848,7 +848,7 @@ Framework controls relevant to SEC Regulation S-P are listed in the Applicable C
 
 ## OCC Bulletin 2026-13 / Fed SR 26-2 - Model Risk Management
 
-*OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) / Fed SR 26-2 (formerly SR 11-7).*
+*OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope).* OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 ### Overview
 Applies to national banks and federal savings associations. Requires governance framework for models used in business decisions.
@@ -862,7 +862,7 @@ Applies to national banks and federal savings associations. Requires governance 
 
 **Pillar 1 - Security Controls (7 controls):**
 
-| Control | Requirement | SR 26-2 (formerly SR 11-7) Mapping |
+| Control | Requirement | Model risk mapping (firm's own policy) |
 |---------|-------------|-----------------|
 | [1.6](../controls/pillar-1-security/1.6-microsoft-purview-dspm-for-ai.md) | DSPM for AI | Model data governance |
 | [1.7](../controls/pillar-1-security/1.7-comprehensive-audit-logging-and-compliance.md) | Comprehensive Audit Logging | Model audit trail |
@@ -882,7 +882,7 @@ Applies to national banks and federal savings associations. Requires governance 
 | [2.2](../controls/pillar-2-management/2.2-environment-groups-and-tier-classification.md) | Environment Groups | Model tier classification |
 | [2.3](../controls/pillar-2-management/2.3-change-management-and-release-planning.md) | Change Management | Model change control |
 | [2.5](../controls/pillar-2-management/2.5-testing-validation-and-quality-assurance.md) | Testing and Validation | Independent model validation |
-| [2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) | Model Risk Management | Primary SR 26-2 (formerly SR 11-7) framework |
+| [2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) | Model Risk Management | Primary framework under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents |
 | [2.7](../controls/pillar-2-management/2.7-vendor-and-third-party-risk-management.md) | Vendor Risk Management | Third-party model governance |
 | [2.8](../controls/pillar-2-management/2.8-access-control-and-segregation-of-duties.md) | Access Control and SoD | Model development controls |
 | [2.9](../controls/pillar-2-management/2.9-agent-performance-monitoring-and-optimization.md) | Performance Monitoring | Model performance tracking |
@@ -896,7 +896,7 @@ Applies to national banks and federal savings associations. Requires governance 
 | [2.20](../controls/pillar-2-management/2.20-adversarial-testing-and-red-team-framework.md) | Adversarial Testing | Analogous principle for GenAI adversarial robustness testing |
 | [2.24](../controls/pillar-2-management/2.24-agent-feature-enablement-and-restriction-governance.md) | Feature Enablement Governance | Model risk management for AI capability controls |
 
-| Control | Requirement | SR 26-2 (formerly SR 11-7) Mapping |
+| Control | Requirement | Model risk mapping (firm's own policy) |
 |---------|-------------|-----------------|
 | [3.1](../controls/pillar-3-reporting/3.1-agent-inventory-and-metadata-management.md) | Agent Inventory | Model inventory |
 | [3.2](../controls/pillar-3-reporting/3.2-usage-analytics-and-activity-monitoring.md) | Usage Analytics | Model performance monitoring |
@@ -909,7 +909,7 @@ Applies to national banks and federal savings associations. Requires governance 
 | [3.11](../controls/pillar-3-reporting/3.11-centralized-agent-inventory-enforcement.md) | Centralized Inventory Enforcement | Model inventory and ongoing monitoring |
 | [3.12](../controls/pillar-3-reporting/3.12-agent-governance-exception-and-override-management.md) | Exception Management | Model governance exception and override tracking |
 
-| Control | Requirement | SR 26-2 (formerly SR 11-7) Mapping |
+| Control | Requirement | Model risk mapping (firm's own policy) |
 |---------|-------------|-----------------|
 | [4.1](../controls/pillar-4-sharepoint/4.1-sharepoint-information-access-governance-iag-restricted-content-discovery.md) | Information Access Governance | Model data access controls |
 | [4.6](../controls/pillar-4-sharepoint/4.6-grounding-scope-governance.md) | Grounding Scope Governance | Model data source governance |
@@ -949,7 +949,7 @@ Applies to national banks and federal savings associations. Requires governance 
 **Agent Classification as Model:**
 
 - Agents using ML/statistical algorithms = Model
-- Requires SR 26-2 (formerly SR 11-7) governance framework
+- Governed under the firm's own model risk management policy (OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents)
 - Annual third-party validation recommended
 - Quarterly monitoring mandatory
 
@@ -958,17 +958,17 @@ Applies to national banks and federal savings associations. Requires governance 
 **OCC Regulated Entities (National Banks, FSAs):**
 
 - All Zone 3 agents using ML = Model
-- SR 26-2 (formerly SR 11-7) framework required
+- The firm's own model risk management policy applies (OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents)
 - Annual validation mandatory
 
 **Non-OCC Entities:**
 
-- SR 26-2 (formerly SR 11-7) represents best practice
+- OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) is a useful reference for models within its scope; AI agents follow the firm's own model risk management policy
 - Apply for Zone 3 high-risk agents
 - Recommended even if not OCC-regulated
 
 ### Framework Coverage
-Framework controls relevant to OCC Bulletin 2026-13 and Fed SR 26-2 (formerly SR 11-7) topics are listed in the Applicable Controls table above. OCC-specific model validation required for full compliance.
+Framework controls relevant to OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) topics are listed in the Applicable Controls table above. That guidance does not cover AI agents, so model validation for AI agents rests on the firm's own model risk management policy.
 
 ---
 
@@ -1063,7 +1063,7 @@ Applies to futures commission merchants (FCMs), introducing brokers, commodity t
 - 5+ year retention with immediate accessibility
 - Systems ensuring authenticity and reliability per 17 CFR § 1.31(c)
 - Complete transaction reconstruction capability
-- Model risk management per SR 26-2 (formerly SR 11-7) principles
+- Model risk management under the firm's own model risk management policy (OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents)
 
 ### Framework Coverage
 Framework provides audit and recordkeeping controls. Organizations with CFTC-regulated entities should map these controls to specific Rule 1.31 requirements. Implementation and validation required.
@@ -1252,7 +1252,7 @@ FDIC-supervised institutions follow the same interagency guidance as OCC and Fed
 
 | Guidance | FDIC Applicability | Framework Alignment |
 |----------|-------------------|---------------------|
-| Interagency Model Risk Guidance (SR 26-2 (formerly SR 11-7)) | Adopted by FDIC | Control 2.6, 2.11 |
+| Interagency Model Risk Guidance (OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)) | Adopted by FDIC | Control 2.6, 2.11 |
 | OCC Bulletin 2023-17 / FRB SR 23-4 / FDIC FIL 29-2023 — Interagency Guidance on Third-Party Relationships | Joint OCC/Fed/FDIC | Control 2.7 |
 | FFIEC IT Examination Handbook | Primary reference | Pillars 1-4 |
 | GLBA Safeguards Rule | Required | Pillar 1 Security |
@@ -1266,7 +1266,7 @@ All framework controls apply to FDIC-supervised institutions. Key controls inclu
 | [1.7](../controls/pillar-1-security/1.7-comprehensive-audit-logging-and-compliance.md) | Audit Logging | FFIEC IT Handbook - Audit and Monitoring |
 | [1.11](../controls/pillar-1-security/1.11-conditional-access-and-phishing-resistant-mfa.md) | Conditional Access/MFA | FFIEC Authentication Guidance |
 | [1.15](../controls/pillar-1-security/1.15-encryption-data-in-transit-and-at-rest.md) | Encryption | FFIEC Information Security |
-| [2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) | Model Risk Management | Interagency SR 26-2 (formerly SR 11-7) guidance |
+| [2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) | Model Risk Management | Interagency guidance: OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope); AI agents follow the firm's own policy |
 | [2.7](../controls/pillar-2-management/2.7-vendor-and-third-party-risk-management.md) | Third-Party Risk | OCC Bulletin 2023-17 / FRB SR 23-4 / FDIC FIL 29-2023 — Interagency Guidance on Third-Party Relationships |
 | [2.12](../controls/pillar-2-management/2.12-supervision-and-oversight-finra-rule-3110.md) | Supervision | Examination expectations |
 
@@ -1287,7 +1287,7 @@ The framework aligns with FFIEC IT Examination Handbook domains:
 **FDIC-Supervised Institutions:**
 
 - Apply the same zone-based governance as OCC/Fed institutions
-- Follow interagency model risk guidance (SR 26-2 (formerly SR 11-7)) for AI agents
+- Follow the firm's own model risk management policy for AI agents; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents
 - Reference FFIEC IT Examination Handbook for examination preparation
 - Maintain evidence for examination readiness
 
@@ -1654,8 +1654,8 @@ The FSI-AgentGov framework addresses FINOS AIGF v2.0 risks through defense-in-de
 | SOX 302/404 | Substantial coverage |
 | GLBA 501-505 | Substantial coverage |
 | Reg S-P (2024 amendments) | BD/RIA customer NPI / 30-day notification - Controls 1.5, 1.8, 3.4, 2.7 |
-| OCC Bulletin 2026-13 (formerly OCC 2011-12) | Partial - model risk focus |
-| Fed SR 26-2 (formerly SR 11-7) | Partial - model risk focus |
+| OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) | Partial - model risk focus |
+| The firm's own model risk management policy for AI agents | Partial - model risk focus |
 | Fed ECOA | Minimal - bias testing only |
 | CFPB / UDAAP | Consumer protection + disclosure focus |
 | CFTC Rule 1.31 | Recordkeeping for derivatives/commodities |

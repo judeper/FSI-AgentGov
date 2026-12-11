@@ -126,7 +126,7 @@ For FSI organizations implementing agent governance, selecting the right adminis
 |----------|------------------|----------------------|---------------------|
 | Manage Copilot settings and feature access | AI Administrator | Scoped to AI services only; prevents unnecessary tenant-wide access | FINRA 3110: least-privilege supervisory access |
 | Manage Copilot connectors and delegation | AI Administrator | Sufficient permissions for connector management without broad admin scope | SOX 404: segregation of duties |
-| Configure Defender XDR policies for AI workloads | Entra Security Admin | Security-scoped; no need for full tenant administration | OCC Bulletin 2026-13 (formerly OCC 2011-12): security operations separation |
+| Configure Defender XDR policies for AI workloads | Entra Security Admin | Security-scoped; no need for full tenant administration | Firm's own policy: security operations separation |
 | Configure DLP policies for AI applications | Purview Compliance Admin | Dedicated compliance role; Global Admin is overprivileged | GLBA 501(b): data protection oversight |
 | Manage Power Platform environments | Power Platform Admin | Platform-scoped; AI Admin cannot manage environments | SOX 404: platform vs. AI governance separation |
 | Initial tenant setup and broad API consent | Entra Global Admin | Required for initial configuration only; delegate afterward | Industry best practice: time-boxed elevation |
@@ -161,7 +161,7 @@ Non-admin roles commonly referenced in controls for governance workflows, risk m
 | **Cloud Security Architect** | Organization | Designs cloud security architecture and evaluates AI agent security posture |
 | **Microsoft Copilot Studio Agent Author** | Power Platform | Creates and configures Copilot Studio agents within governed environments |
 | **Agent Owner** | Power Platform | Owns agent lifecycle, configuration, and compliance for assigned agents |
-| **Model Risk Manager** | Organization | Oversees model risk management per OCC Bulletin 2026-13 (formerly OCC 2011-12) and Fed SR 26-2 (formerly Fed SR 11-7) |
+| **Model Risk Manager** | Organization | Oversees model risk management under the firm's own model risk management policy; **OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** does not cover AI agents |
 | **Security Architect** | Organization | Defines security standards and reviews agent security configurations |
 | **SOC Analyst** | Organization | Monitors security alerts and investigates AI agent-related incidents — see [SOC Analyst Purview RBAC Role Matrix](purview-soc-analyst-roles.md) for required Purview role assignments |
 

@@ -244,7 +244,7 @@ Test deliverability via the TC-5 quarterly drill.
 - Backfill: variance memo for the over-spend, with named accountability and the corrective action.
 
 !!! danger "Examiner-facing risk"
-    Sustained over-spend without enforcement is a SOX 404 ITGC weakness and an OCC Bulletin 2026-13 (formerly OCC 2011-12) third-party-risk concern. Address before the next exam cycle.
+    Sustained over-spend without enforcement is a SOX 404 ITGC weakness and a third-party-risk concern. Address before the next exam cycle.
 
 ---
 

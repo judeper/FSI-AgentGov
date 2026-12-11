@@ -341,7 +341,7 @@ Describe "AGT36-DETECT" -Tag 'Control3.6','VC-1' {
 | FINRA RN 24-09 / Rule 3110 | Documented periodic monitoring of generative-AI inventory accountability |
 | SOX §404 | Operating effectiveness of the detection control over financial-reporting-relevant agents |
 | NYDFS Part 500 | Documented monitoring activity on technology assets |
-| Federal Reserve SR 26-2 (formerly SR 11-7) | Ongoing model-risk monitoring on identity-bound model assets |
+| OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) | Ongoing model-risk monitoring on identity-bound model assets; for AI agents, the firm's own model risk management policy |
 
 ---
 
@@ -1549,8 +1549,8 @@ If any dependency is in WARN or FAIL for the quarter, the 3.6 attestation must d
 - SEC Rule 17a-4 (Records Retention; WORM)
 - Sarbanes-Oxley Act §302, §404
 - Gramm-Leach-Bliley Act §501(b)
-- OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) (Third-Party / Technology Risk)
-- Federal Reserve SR 26-2 (formerly SR 11-7) (Model Risk Management)
+- OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)
+- The firm's own model risk management policy for AI agents; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents
 - CFTC Regulation 1.31 (Recordkeeping)
 - NYDFS 23 NYCRR Part 500 (Cybersecurity)
 - FFIEC IT Examination Handbook — Management booklet

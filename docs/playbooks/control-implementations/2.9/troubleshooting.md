@@ -122,7 +122,7 @@
 1. **Agent Owner** — agent-specific issues, topic edits
 2. **Power Platform Admin / AI Administrator** — analytics, App Insights linkage, environment capacity
 3. **AI Governance Lead** — KPI definitions, threshold tuning, cross-zone trends
-4. **Model Risk Manager** — sustained Zone 3 degradation, MRM memo updates (OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7))
+4. **Model Risk Manager** — sustained Zone 3 degradation, MRM memo updates (under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents)
 5. **Microsoft Support** — platform issues confirmed reproducible after triage
 
 ---

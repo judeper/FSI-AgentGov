@@ -272,7 +272,7 @@ The following RACI assignments apply to additional controls:
 
 **Responsibilities:**
 
-- Model risk governance (OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) / Fed SR 26-2 (formerly SR 11-7))
+- Model risk governance (the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents)
 - Fair lending oversight
 - Third-party risk management
 - Risk committee reporting

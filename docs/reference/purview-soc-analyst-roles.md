@@ -91,7 +91,7 @@ Assign only when the SOC team is responsible for these workloads:
 | FINRA 3110 | Least-privilege role assignments support supervisory procedure requirements |
 | SEC 17a-3/4 | DLP and audit access aids in electronic record preservation oversight |
 | GLBA 501(b) | Information Protection Reader supports data protection monitoring |
-| OCC Bulletin 2026-13 (formerly OCC 2011-12) | DSPM for AI roles aid in model risk monitoring for AI agent workloads |
+| OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) | DSPM for AI roles aid in model risk monitoring for AI agent workloads under the firm's own model risk management policy |
 
 !!! note "Implementation Caveat"
     Role assignments alone do not satisfy regulatory requirements. Organizations should document SOC role assignments in their Written Supervisory Procedures (WSPs), implement Entra Privileged Identity Management (PIM) for time-bound access where appropriate, and verify role effectiveness through periodic access reviews.

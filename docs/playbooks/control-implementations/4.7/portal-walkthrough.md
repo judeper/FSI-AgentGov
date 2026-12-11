@@ -134,7 +134,7 @@ These seven gates must be evidenced as **Met** before stage 1 (Report-only) of t
 
 ### PRE-02: AI Administrator and Purview Data Security AI Admin roles assigned
 
-- **Why:** Operational governance requires Role-Based Access Control. Avoid using Global Admin for routine Copilot policy changes — it leaves an inappropriate audit trail and violates least-privilege under Fed SR 26-2 (formerly SR 11-7) model risk principles.
+- **Why:** Operational governance requires Role-Based Access Control. Avoid using Global Admin for routine Copilot policy changes — it leaves an inappropriate audit trail and violates least-privilege.
 - **Check:** Microsoft Entra admin center → Roles & admins → search "AI Administrator" and "Purview Data Security AI Admin" → confirm at least two assignees per role (primary + backup).
 - **Evidence artifact:** `pre-02-role-assignments.json` — Graph PIM/Roles export for both roles.
 - **Pass criterion:** ≥ 2 active assignees per role; no permanent Global Admin assignments for routine Copilot operations.
@@ -610,7 +610,7 @@ This portal walkthrough hands off to its siblings as follows:
 - FINRA RN 24-09 / Rule 3110 series — AI supervisory expectations
 - SEC Rule 17a-4 — Records preservation
 - NYDFS 23 NYCRR 500 — Cybersecurity requirements
-- Federal Reserve SR 26-2 (formerly SR 11-7) — Model risk management
+- OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) — model risk management for models within its scope; AI agents follow the firm's own model risk management policy
 
 ---
 
@@ -624,7 +624,7 @@ These anti-patterns are derived from observed FSI Copilot rollouts. Each carries
 | AP-02 | Assuming a "Confidential" sensitivity label blocks Copilot grounding | False sense of security; grounding occurs anyway | §4.1 |
 | AP-03 | Skipping Stage 1 (Report-only) and going straight to enforcement | High false-positive rate; user revolt; helpdesk overwhelm | §3 Stage 1 |
 | AP-04 | Configuring DLP only on the prompt side ("if we block the input we're done") | Grounding-driven exfiltration uncaught | §5.3 |
-| AP-05 | Using Global Admin for routine Copilot policy changes | Audit-trail mess; least-privilege violation; Fed SR 26-2 (formerly SR 11-7) finding | §2 PRE-02 |
+| AP-05 | Using Global Admin for routine Copilot policy changes | Audit-trail mess; least-privilege violation; audit or examination finding | §2 PRE-02 |
 | AP-06 | Enabling Restricted Content Discoverability before assigning any Copilot license | Toggle silently fails; perceived control is absent | §2 PRE-05, §6.4 |
 | AP-07 | Enabling Anthropic opt-in tenant-wide without persona analysis | EUDB exit; opaque audit trail | §9.4 |
 | AP-08 | Allowing Chrome/Firefox/Safari for Copilot and assuming Endpoint DLP applies | Endpoint DLP for Copilot is Edge-only; gap unmitigated | §7.1 |

@@ -1049,7 +1049,7 @@ The `Write-EvidenceManifest` helper writes a signed JSON manifest to the same WO
 - **SEC Rule 17a-4(f)** — WORM retention for broker-dealer records; 6-year floor applied to E-01 through E-10.
 - **SOX §404** — ITGC for access provisioning/de-provisioning; see RB-06.
 - **GLBA Safeguards Rule** — access controls over NPI; orphan agents are access-control risks.
-- **OCC Bulletin 2013-29 / Fed SR 26-2 (formerly SR 11-7)** — third-party and model risk; AI agents that persist past sponsor separation are in-scope risk events.
+- **OCC Bulletin 2013-29 / OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)** — third-party and model risk; AI agents that persist past sponsor separation are risk events under the firm's own third-party and model risk management policies.
 
 ---
 
