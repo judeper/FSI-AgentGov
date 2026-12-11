@@ -170,7 +170,7 @@ Self-regulatory organization for securities brokers and dealers.
 Practice of lending without discrimination based on protected characteristics (race, color, religion, national origin, sex, marital status, age, disability, receipt of public assistance).
 
 **FDIC (Federal Deposit Insurance Corporation)**
-Federal regulator for state non-member banks, state savings associations, and insured depository institutions. FDIC-supervised institutions follow interagency guidance including SR 26-2 (formerly SR 11-7) for model risk and FFIEC IT examination standards.
+Federal regulator for state non-member banks, state savings associations, and insured depository institutions. FDIC-supervised institutions follow interagency guidance including OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) for model risk and FFIEC IT examination standards. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 **FIDO2**
 Phishing-resistant authentication method using hardware keys.
@@ -261,7 +261,7 @@ System that makes predictions or decisions based on data. AI agents using ML alg
 Risk that a model may produce inaccurate or biased outputs.
 
 **MRM (Model Risk Management)**
-Framework for identifying, measuring, monitoring, and controlling model risk, aligned with OCC Bulletin 2026-13 (formerly OCC Bulletin 2011-12) and Fed SR 26-2 (formerly SR 11-7). See [Control 2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) for AI agent MRM requirements.
+Framework for identifying, measuring, monitoring, and controlling model risk, under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. See [Control 2.6](../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md) for AI agent MRM practices.
 
 **M365 Certification**
 Microsoft validation that an application meets security and compliance requirements. Higher trust level than Publisher Attested. Visible in M365 Admin Center under Settings → Integrated Apps.
@@ -449,7 +449,7 @@ Risk classification for agents:
 | SOX 302/404 | Internal Controls | Management responsibility for controls |
 | GLBA 501-505 | Safeguards | Data protection requirements |
 | OCC Bulletin 2026-13 (formerly 2011-12) | Model Risk Guidance | Governance for models |
-| SR 26-2 (formerly SR 11-7) | Model Risk Management | Federal Reserve guidance for models |
+| OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) | Model Risk Management | Interagency guidance for models; AI agents follow the firm's own policy |
 | ECOA | Fair Lending | Prohibits lending discrimination |
 | FDIC | Federal Deposit Insurance Corporation | Regulates state non-member banks |
 | NCUA | National Credit Union Administration | Regulates federal credit unions |

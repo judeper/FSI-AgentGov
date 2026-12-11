@@ -61,7 +61,7 @@
     - Drift indicators (input distribution, output quality)
     - Hallucination / grounding metrics where measured
     - Optimization actions taken and their results
-2. **Expected:** memo exists, dated within the prior quarter, referenced in MRM register per OCC Bulletin 2026-13 (formerly OCC 2011-12).
+2. **Expected:** memo exists, dated within the prior quarter, referenced in the MRM register under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents.
 
 ### Test 7 — Hallucination / grounding telemetry (TC-2.9-07, Zone 3 — if implemented)
 

@@ -911,7 +911,7 @@ The examiner audit-pull is the highest-stakes operational use of this playbook. 
 |---|---|---|
 | FINRA Rule 8210 written request | ≤ 5 business days from receipt | WSP-confirmed |
 | OCC examination request (in-cycle) | ≤ 30 calendar days | Per OCC examination procedures |
-| Federal Reserve SR 26-2 (formerly SR 11-7) inquiry | ≤ 30 calendar days | Per firm escalation procedure |
+| Federal Reserve inquiry on model risk management (OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope)) | ≤ 30 calendar days | Per firm escalation procedure |
 | SEC inquiry (formal) | Per SEC subpoena timeline | Coordinate with General Counsel |
 | NYDFS Part 500.17 (cybersecurity event) | ≤ 72 hours notification; 90 days remediation | Coordinate with CISO |
 | CFTC Rule 1.31 (recordkeeping) | Per CFTC request timeline | |

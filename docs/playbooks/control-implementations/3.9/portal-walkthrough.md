@@ -771,7 +771,7 @@ Consumes the Application Insights stream from §2.7 (where enabled). Provides pe
 3. Save as `AI-Agent-Usage-Performance`.
 
 !!! warning "Performance metrics ≠ model risk evidence"
-    Performance metrics from this workbook are **operational telemetry**. They aid in detecting model drift and quality degradation, but they do **not** constitute model-risk-management evidence under OCC Bulletin 2026-13 (formerly OCC 2011-12) / Fed SR 26-2 (formerly SR 11-7). MRM evidence requires the structured re-validation workflow in [Control 2.6](../../../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md). Workbook outputs are inputs to that workflow, not substitutes for it.
+    Performance metrics from this workbook are **operational telemetry**. They aid in detecting model drift and quality degradation, but they do **not** constitute model-risk-management evidence under the firm's own model risk management policy; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. MRM evidence should come from the structured re-validation workflow in [Control 2.6](../../../controls/pillar-2-management/2.6-model-risk-management-sr-26-2.md). Workbook outputs are inputs to that workflow, not substitutes for it.
 
 !!! example "Examiner Evidence Box — §4 Workbooks"
     - PNG export of each of the three workbooks at the most recent quarter-end (Defender portal → Workbook → ⋯ → Print to PDF or use the workbook export endpoint)

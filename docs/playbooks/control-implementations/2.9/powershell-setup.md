@@ -159,7 +159,7 @@ $results | Format-Table -AutoSize
 
 ## 3 — Pull operational KPIs from Application Insights (KQL)
 
-Produces the latency and error metrics required for Fed SR 26-2 (formerly SR 11-7) / OCC Bulletin 2026-13 (formerly OCC 2011-12) quarterly model performance memos.
+Produces the latency and error metrics that the firm's own model risk management policy may call for in quarterly model performance memos; OCC Bulletin 2026-13 / Federal Reserve SR 26-2 (model risk management guidance, April 2026; generative and agentic AI models are outside its scope) does not cover AI agents. OCC Bulletin 2011-12 was rescinded, and Federal Reserve SR 11-7 was superseded, on 17 April 2026. Both were replaced by revised interagency model risk management guidance (OCC Bulletin 2026-13; Federal Reserve SR 26-2). That guidance states that generative AI and agentic AI models are not within its scope.
 
 ```powershell
 <#
